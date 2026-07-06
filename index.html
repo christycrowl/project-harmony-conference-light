@@ -1,0 +1,1331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Project Harmony — Conference & Live Event Edition — Light</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ── RESET & BASE ─────────────────────────────────────────────────────────── */
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:       #F8F8F6;
+  --surface:  #FFFFFF;
+  --surface2: #F2F2EE;
+  --border:   #E0E0DA;
+  --border2:  #CCCCC4;
+  --text:     #1A1A1A;
+  --text2:    #444444;
+  --text3:    #888888;
+  --accent:   #B07A10;
+  --accent2:  #8A5E08;
+  --blue:     #185FA5;
+  --blue2:    #0D4A8A;
+  --green:    #2D7A54;
+  --green2:   #1A5C3A;
+  --red:      #A32D2D;
+  --red2:     #7A1A1A;
+  --purple:   #5B4FA0;
+  --teal:     #1A7A6A;
+  --ok-bg:    rgba(45,122,84,.10);
+  --warn-bg:  rgba(176,122,16,.10);
+  --crit-bg:  rgba(163,45,45,.10);
+  --pend-bg:  rgba(100,100,100,.08);
+}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;font-size:14px;line-height:1.5}
+
+/* ── INTRO PANEL ──────────────────────────────────────────────────────────── */
+.intro-wrap{padding:20px 24px 0}
+.intro-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px 24px;margin-bottom:0;border-top:3px solid var(--accent)}
+.intro-top{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:16px}
+.intro-title{font-size:17px;font-weight:600;color:var(--text);letter-spacing:-.01em}
+.intro-sub{font-size:12px;color:var(--text2);margin-top:3px}
+.intro-sub a{color:var(--accent);text-decoration:none}
+.intro-sub a:hover{text-decoration:underline}
+.intro-tag{display:inline-block;font-size:10px;font-weight:600;padding:3px 10px;border-radius:20px;background:rgba(176,122,16,.10);color:var(--accent);margin-top:6px;border:1px solid rgba(176,122,16,.25)}
+.intro-body{display:grid;grid-template-columns:1.5fr 1fr;gap:20px;padding-top:16px;border-top:1px solid var(--border)}
+@media(max-width:720px){.intro-body{grid-template-columns:1fr}}
+.intro-sec-lbl{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--text3);margin-bottom:8px}
+.intro-text{font-size:12px;color:var(--text2);line-height:1.7;margin-bottom:8px}
+.intro-alert{padding:10px 14px;background:var(--crit-bg);border-left:3px solid var(--red);border-radius:0 8px 8px 0;font-size:12px;color:#F08080;line-height:1.6;margin-top:10px}
+.intro-alert strong{color:var(--red)}
+.module-list{list-style:none}
+.module-list li{font-size:11px;color:var(--text2);padding:5px 0;border-bottom:1px solid var(--border);display:flex;align-items:flex-start;gap:7px;line-height:1.5}
+.module-list li:last-child{border-bottom:none}
+.module-num{font-size:10px;font-weight:600;color:var(--accent);min-width:16px;flex-shrink:0;padding-top:1px}
+.mod-live{font-size:9px;font-weight:600;padding:1px 6px;border-radius:8px;background:rgba(76,175,125,.15);color:var(--green);margin-left:5px;flex-shrink:0;border:1px solid rgba(76,175,125,.2)}
+.mod-road{font-size:9px;font-weight:600;padding:1px 6px;border-radius:8px;background:rgba(154,160,184,.1);color:var(--text3);margin-left:5px;flex-shrink:0;border:1px solid var(--border)}
+
+/* ── APP HEADER ───────────────────────────────────────────────────────────── */
+.app-header{background:#1A3E6E;border-bottom:1px solid #0D2A4E;padding:12px 24px;display:flex;align-items:center;justify-content:space-between;margin-top:16px}
+.app-header-left h1{font-size:16px;font-weight:600;letter-spacing:-.01em;color:var(--text)}
+.app-header-left .sub{font-size:11px;color:var(--text2);margin-top:1px}
+.app-header-badge{background:rgba(255,255,255,.15);color:#FFFFFF;font-size:10px;background:rgba(245,166,35,.12);color:var(--accent);padding:3px 10px;border-radius:20px;border:1px solid rgba(245,166,35,.2)}
+
+/* ── TAB NAV ──────────────────────────────────────────────────────────────── */
+.tab-nav{background:var(--surface);border-bottom:1px solid var(--border);display:flex;padding:0 20px;gap:0;overflow-x:auto}
+.tab-btn{padding:11px 18px;font-size:12px;font-weight:500;color:var(--text3);border:none;background:none;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;transition:all .2s;white-space:nowrap;font-family:'DM Sans',sans-serif}
+.tab-btn:hover{color:var(--text2)}
+.tab-btn.active{color:var(--accent);border-bottom-color:var(--accent)}
+.tab-content{display:none;padding:20px 24px;max-width:1280px;margin:0 auto}
+.tab-content.active{display:block}
+
+/* ── SHARED COMPONENTS ───────────────────────────────────────────────────── */
+.section-lbl{font-size:10px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px}
+.pill{display:inline-block;padding:2px 8px;border-radius:12px;font-size:10px;font-weight:600;font-family:'DM Mono',monospace}
+.p-ok{background:var(--ok-bg);color:var(--green);border:1px solid rgba(76,175,125,.2)}
+.p-warn{background:var(--warn-bg);color:var(--accent);border:1px solid rgba(245,166,35,.2)}
+.p-crit{background:var(--crit-bg);color:var(--red);border:1px solid rgba(224,82,82,.2)}
+.p-pend{background:var(--pend-bg);color:var(--text3);border:1px solid var(--border)}
+.p-missing{background:rgba(224,82,82,.2);color:#FF8080;border:1px solid rgba(224,82,82,.3)}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px 16px}
+.card-hd{font-size:12px;font-weight:600;color:var(--text);margin-bottom:10px}
+
+/* ── BRIEF ALERT BANNER ──────────────────────────────────────────────────── */
+.brief-alert{background:linear-gradient(135deg,rgba(224,82,82,.15),rgba(224,82,82,.05));border:1px solid rgba(224,82,82,.3);border-radius:10px;padding:14px 18px;margin-bottom:16px;display:flex;align-items:flex-start;gap:12px}
+.brief-alert .icon{font-size:20px;flex-shrink:0;margin-top:1px}
+.brief-alert-body{}
+.brief-alert-title{font-size:13px;font-weight:600;color:#FF7070;margin-bottom:4px}
+.brief-alert-text{font-size:12px;color:var(--text2);line-height:1.6}
+.brief-alert.resolved{background:linear-gradient(135deg,rgba(76,175,125,.1),rgba(76,175,125,.03));border-color:rgba(76,175,125,.25)}
+.brief-alert.resolved .brief-alert-title{color:var(--green)}
+
+/* ── METRICS ─────────────────────────────────────────────────────────────── */
+.metrics{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-bottom:16px}
+.metric{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:12px 14px}
+.mlabel{font-size:10px;color:var(--text3);margin-bottom:4px;text-transform:uppercase;letter-spacing:.06em;font-weight:500}
+.mval{font-size:22px;font-weight:600;color:var(--text);font-family:'DM Mono',monospace;letter-spacing:-.02em}
+.mval.ok{color:var(--green)}.mval.warn{color:var(--accent)}.mval.crit{color:var(--red)}
+.msub{font-size:10px;color:var(--text3);margin-top:2px}
+
+/* ── SLIDER CARD ─────────────────────────────────────────────────────────── */
+.slider-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px 16px;margin-bottom:16px}
+.phase-sliders{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.phase-slider-block{padding:10px 14px;border-radius:8px;border:1px solid var(--border)}
+.psb-pre{background:rgba(74,143,212,.07);border-color:rgba(74,143,212,.2)}
+.psb-prod{background:rgba(245,166,35,.07);border-color:rgba(245,166,35,.2)}
+.psb-install{background:rgba(139,125,212,.07);border-color:rgba(139,125,212,.2)}
+.psb-live{background:rgba(76,175,125,.07);border-color:rgba(76,175,125,.2)}
+.psb-master{background:rgba(224,82,82,.05);border-color:rgba(224,82,82,.15)}
+.phase-label{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;margin-bottom:7px}
+.pl-pre{color:var(--blue)}.pl-prod{color:var(--accent)}.pl-install{color:var(--purple)}.pl-live{color:var(--green)}.pl-master{color:var(--text2)}
+.slider-row{display:flex;align-items:center;gap:10px}
+.slider-row label{font-size:12px;color:var(--text2);min-width:170px;flex-shrink:0}
+.slider-row input[type=range]{flex:1;height:3px;cursor:pointer;border-radius:2px}
+input[type=range].sl-pre{accent-color:var(--blue)}
+input[type=range].sl-prod{accent-color:var(--accent)}
+input[type=range].sl-install{accent-color:var(--purple)}
+input[type=range].sl-live{accent-color:var(--green)}
+input[type=range].sl-master{accent-color:var(--red)}
+.sval{font-size:11px;font-weight:600;color:var(--text);min-width:140px;text-align:right;font-family:'DM Mono',monospace}
+
+/* ── APPROVAL GATES ──────────────────────────────────────────────────────── */
+.appr-gates{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.gate{background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:10px 12px}
+.gate-phase{font-size:9px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;margin-bottom:3px}
+.gp-pre{color:var(--blue)}.gp-prod{color:var(--accent)}.gp-install{color:var(--purple)}.gp-live{color:var(--green)}
+.gate-name{font-size:11px;color:var(--text);font-weight:500;margin-bottom:2px}
+.gate-approvers{font-size:10px;color:var(--text3);margin-bottom:5px;line-height:1.4}
+.gate-status{font-size:11px;font-weight:600}
+.gs-ok{color:var(--green)}.gs-warn{color:var(--accent)}.gs-crit{color:var(--red)}.gs-pend{color:var(--text3)}
+
+/* ── OVERLAP ALERT ───────────────────────────────────────────────────────── */
+.overlap-alert{background:var(--crit-bg);border-left:3px solid var(--red);border-radius:0 8px 8px 0;padding:10px 14px;margin-bottom:14px;font-size:12px;color:#F08080;line-height:1.6;display:none}
+.overlap-alert.show{display:block}
+
+/* ── TIMELINE ────────────────────────────────────────────────────────────── */
+.tl-outer{border:1px solid var(--border);border-radius:10px;overflow:hidden;margin-bottom:16px}
+.tl-phase-hdr{display:grid;grid-template-columns:160px 1fr;border-bottom:1px solid var(--border)}
+.tl-ph-l{padding:7px 12px;font-size:10px;font-weight:500;color:var(--text3);border-right:1px solid var(--border);display:flex;align-items:center;background:var(--surface2)}
+.tl-ph-bands{display:flex;position:relative;height:28px;background:var(--surface2)}
+.phase-band{position:absolute;top:0;bottom:0;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:600}
+.band-pre{background:rgba(74,143,212,.15);color:var(--blue)}
+.band-prod{background:rgba(245,166,35,.12);color:var(--accent)}
+.band-install{background:rgba(139,125,212,.15);color:var(--purple)}
+.band-live{background:rgba(76,175,125,.12);color:var(--green)}
+.tl-wks{display:grid;grid-template-columns:160px 1fr;border-bottom:1px solid var(--border);background:var(--surface2)}
+.tl-wl{padding:3px 12px;font-size:9px;color:var(--text3);border-right:1px solid var(--border)}
+.tl-wr{position:relative;height:16px}
+.wtick{position:absolute;font-size:9px;color:var(--text3);transform:translateX(-50%);font-family:'DM Mono',monospace}
+.tl-section{background:var(--surface2);border-top:1px solid var(--border);padding:4px 12px;font-size:9px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.06em;display:grid;grid-template-columns:160px 1fr}
+.tl-sec-l{border-right:1px solid var(--border)}
+.tl-row{display:grid;grid-template-columns:160px 1fr;border-top:1px solid var(--border)}
+.tl-rl{padding:5px 12px;font-size:11px;color:var(--text2);border-right:1px solid var(--border);display:flex;align-items:center;line-height:1.3;gap:6px;background:var(--surface)}
+.phase-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0}
+.tl-rb{position:relative;height:24px;display:flex;align-items:center;background:var(--surface)}
+.bar{position:absolute;height:14px;border-radius:3px;display:flex;align-items:center;padding:0 6px;font-size:10px;font-weight:600;white-space:nowrap;overflow:hidden;transition:all .35s ease;font-family:'DM Mono',monospace}
+.b-pre{background:rgba(74,143,212,.25);color:var(--blue)}
+.b-prod{background:rgba(245,166,35,.2);color:var(--accent)}
+.b-install{background:rgba(139,125,212,.25);color:var(--purple)}
+.b-live{background:rgba(76,175,125,.2);color:var(--green)}
+.b-appr{background:rgba(245,166,35,.3);color:#FFD580;border:1px solid rgba(245,166,35,.4)}
+.b-warn{background:rgba(245,166,35,.2);color:var(--accent)}
+.b-crit{background:rgba(224,82,82,.2);color:var(--red)}
+.b-missing{background:rgba(224,82,82,.15);color:var(--red);border:1px dashed rgba(224,82,82,.4)}
+.appr-line{position:absolute;top:-2px;bottom:-2px;width:2px;z-index:5;transition:left .35s ease}
+.appr-tag{position:absolute;top:-17px;font-size:9px;font-weight:600;white-space:nowrap;transform:translateX(-50%);transition:left .35s ease;font-family:'DM Mono',monospace}
+
+/* ── SIDE PANELS ─────────────────────────────────────────────────────────── */
+.panels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:10px;overflow:hidden}
+.panel-hd{padding:9px 14px;background:var(--surface2);border-bottom:1px solid var(--border);font-size:12px;font-weight:600;color:var(--text)}
+.panel-body{padding:10px 14px}
+.prow{display:flex;justify-content:space-between;align-items:flex-start;padding:5px 0;border-bottom:1px solid var(--border);font-size:11px;gap:8px}
+.prow:last-child{border-bottom:none}
+.prow-main{color:var(--text);font-weight:500}.prow-sub{color:var(--text3);font-size:10px;margin-top:1px}.prow-right{color:var(--text3);font-size:10px;text-align:right;flex-shrink:0;font-family:'DM Mono',monospace}
+
+/* ── CASCADE TABLE ───────────────────────────────────────────────────────── */
+.cascade-outer{border:1px solid var(--border);border-radius:10px;overflow:hidden}
+.cascade-hd{display:grid;padding:7px 14px;background:var(--surface2);border-bottom:1px solid var(--border);font-size:10px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.06em}
+.cascade-row{display:grid;padding:8px 14px;border-bottom:1px solid var(--border);align-items:center;font-size:12px;transition:background .15s}
+.cascade-row:last-child{border-bottom:none}
+.cascade-row:hover{background:var(--surface2)}
+.ct{color:var(--text);font-weight:500}.cn{color:var(--text3);font-size:11px}
+.ci-ok{color:var(--green);font-size:11px;font-weight:600;font-family:'DM Mono',monospace}
+.ci-warn{color:var(--accent);font-size:11px;font-weight:600;font-family:'DM Mono',monospace}
+.ci-crit{color:var(--red);font-size:11px;font-weight:600;font-family:'DM Mono',monospace}
+.ci-miss{color:#FF7070;font-size:11px;font-weight:600}
+
+/* ── SPEAKER MATRIX ──────────────────────────────────────────────────────── */
+.stage-group{margin-bottom:20px}
+.stage-header{display:flex;align-items:center;gap:10px;padding:8px 14px;border-radius:8px 8px 0 0;border:1px solid var(--border);border-bottom:none}
+.stage-icon{font-size:14px}
+.stage-name{font-size:12px;font-weight:600;color:var(--text)}
+.stage-meta{font-size:10px;color:var(--text3);margin-left:auto}
+.matrix-table{width:100%;border-collapse:collapse;border:1px solid var(--border);border-radius:0 0 8px 8px;overflow:hidden}
+.matrix-table th{padding:7px 10px;background:var(--surface2);border:1px solid var(--border);font-size:10px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.05em;text-align:left;white-space:nowrap}
+.matrix-table td{padding:8px 10px;border:1px solid var(--border);font-size:11px;vertical-align:middle}
+.matrix-table tr:nth-child(even) td{background:var(--surface2)}
+.matrix-table tr:hover td{background:rgba(245,166,35,.04)}
+.speaker-name{font-weight:600;color:var(--text)}
+.speaker-role{font-size:10px;color:var(--text3);margin-top:1px}
+.music-title{color:var(--text);font-family:'DM Mono',monospace;font-size:11px}
+.music-empty{color:var(--red);font-style:italic;font-size:10px}
+.lic-flag{display:inline-flex;align-items:center;gap:3px;font-size:10px;font-weight:600;padding:2px 6px;border-radius:4px}
+.lic-ok{background:rgba(76,175,125,.12);color:var(--green);border:1px solid rgba(76,175,125,.2)}
+.lic-warn{background:rgba(245,166,35,.12);color:var(--accent);border:1px solid rgba(245,166,35,.2)}
+.lic-no{background:rgba(224,82,82,.12);color:var(--red);border:1px solid rgba(224,82,82,.2)}
+.lic-na{background:var(--pend-bg);color:var(--text3);border:1px solid var(--border)}
+.status-dot{width:7px;height:7px;border-radius:50%;display:inline-block;margin-right:4px;flex-shrink:0}
+.sd-ok{background:var(--green)}.sd-warn{background:var(--accent)}.sd-crit{background:var(--red)}.sd-pend{background:var(--text3)}.sd-miss{background:var(--red);animation:blink 1.2s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+.matrix-legend{display:flex;gap:12px;flex-wrap:wrap;padding:10px 0;margin-bottom:14px}
+.ml-item{display:flex;align-items:center;gap:5px;font-size:10px;color:var(--text3)}
+
+/* ── BUDGET TAB ──────────────────────────────────────────────────────────── */
+.budget-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.bmet{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px 16px}
+.bmet-label{font-size:11px;color:var(--text3);margin-bottom:6px;font-weight:500}
+.bmet-vals{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+.bmet-actual{font-size:22px;font-weight:600;color:var(--text);font-family:'DM Mono',monospace;letter-spacing:-.02em}
+.bmet-budget{font-size:11px;color:var(--text3)}
+.progress-bar{height:4px;background:var(--border);border-radius:2px;overflow:hidden}
+.progress-fill{height:100%;border-radius:2px;transition:width .3s}
+.pf-ok{background:var(--green)}.pf-warn{background:var(--accent)}.pf-crit{background:var(--red)}
+.bmet-pct{font-size:10px;color:var(--text3);margin-top:4px;font-family:'DM Mono',monospace}
+.budget-table{width:100%;border-collapse:collapse;font-size:12px;margin-bottom:16px}
+.budget-table th{padding:7px 12px;background:var(--surface2);border:1px solid var(--border);font-size:10px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.05em;text-align:left}
+.budget-table th.num{text-align:right}
+.budget-table td{padding:7px 12px;border:1px solid var(--border);color:var(--text2);vertical-align:middle}
+.budget-table td.num{text-align:right;font-family:'DM Mono',monospace;font-size:11px}
+.budget-table tr.cat-group td{background:var(--surface2);font-weight:600;color:var(--blue);font-size:11px;letter-spacing:.04em;text-transform:uppercase}
+.budget-table tr.total-row td{background:var(--surface2);font-weight:600;color:var(--text)}
+.budget-table tr:hover td{background:rgba(245,166,35,.04)}
+.budget-input{width:85px;border:1px solid var(--border2);background:rgba(245,166,35,.06);border-radius:4px;padding:3px 6px;font-size:11px;text-align:right;color:var(--text);font-family:'DM Mono',monospace}
+.budget-input:focus{outline:none;border-color:var(--accent);background:rgba(245,166,35,.1)}
+
+/* ── DELIVERY SPECS TAB ──────────────────────────────────────────────────── */
+.delivery-group-hdr{font-size:11px;font-weight:600;color:var(--text);text-transform:uppercase;letter-spacing:.06em;padding:8px 12px;border-radius:8px 8px 0 0;border:1px solid var(--border);border-bottom:none}
+.dgh-exec{background:rgba(74,143,212,.1);color:var(--blue)}
+.dgh-prod{background:rgba(245,166,35,.08);color:var(--accent)}
+.dgh-tech{background:rgba(76,175,125,.08);color:var(--green)}
+.delivery-table{width:100%;border-collapse:collapse;font-size:12px;margin-bottom:20px}
+.delivery-table th{padding:7px 12px;background:var(--surface2);border:1px solid var(--border);font-size:10px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.05em;text-align:left}
+.delivery-table td{padding:8px 12px;border:1px solid var(--border);vertical-align:top;line-height:1.4;color:var(--text2)}
+.delivery-table tr:nth-child(even) td{background:var(--surface2)}
+.delivery-table tr:hover td{background:rgba(245,166,35,.04)}
+.delivery-table .team{font-weight:600;color:var(--text)}
+.delivery-table .fmt{font-family:'DM Mono',monospace;font-size:10px;color:var(--text3);background:var(--surface2);padding:2px 5px;border-radius:3px;display:inline-block;margin:1px 0;border:1px solid var(--border)}
+.delivery-table .wk{font-weight:600;color:var(--accent);font-family:'DM Mono',monospace}
+.ep-tip{font-size:10px;color:var(--text3);font-style:italic;margin-top:3px;line-height:1.5}
+.why-box{background:rgba(74,143,212,.07);border:1px solid rgba(74,143,212,.15);border-radius:6px;padding:8px 12px;font-size:11px;color:var(--text2);line-height:1.6;margin-bottom:14px}
+.why-box strong{color:var(--blue)}
+
+/* ── MUSIC BRIEF TAB ─────────────────────────────────────────────────────── */
+.brief-form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:700px){.brief-form{grid-template-columns:1fr}}
+.brief-section{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:16px}
+.brief-section.full{grid-column:1/-1}
+.brief-sec-title{font-size:12px;font-weight:600;color:var(--text);margin-bottom:12px;display:flex;align-items:center;gap:6px}
+.brief-sec-icon{font-size:14px}
+.brief-field{margin-bottom:10px}
+.brief-field label{display:block;font-size:10px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:5px}
+.brief-field input,.brief-field select,.brief-field textarea{width:100%;background:var(--surface2);border:1px solid var(--border2);border-radius:6px;padding:7px 10px;font-size:12px;color:var(--text);font-family:'DM Sans',sans-serif;transition:border-color .2s}
+.brief-field input:focus,.brief-field select:focus,.brief-field textarea:focus{outline:none;border-color:var(--accent)}
+.brief-field textarea{resize:vertical;min-height:72px;line-height:1.5}
+.brief-field select option{background:var(--surface2)}
+.brief-complete-btn{background:var(--accent);color:#000;border:none;border-radius:8px;padding:10px 24px;font-size:13px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .2s;margin-top:6px}
+.brief-complete-btn:hover{background:var(--accent2);transform:translateY(-1px)}
+.brief-status-bar{display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:8px;margin-bottom:16px;font-size:12px;font-weight:500}
+.bsb-incomplete{background:var(--crit-bg);border:1px solid rgba(224,82,82,.25);color:#FF8080}
+.bsb-complete{background:var(--ok-bg);border:1px solid rgba(76,175,125,.25);color:var(--green)}
+.brief-progress{height:4px;background:var(--border);border-radius:2px;overflow:hidden;margin-bottom:16px}
+.brief-progress-fill{height:100%;background:var(--accent);border-radius:2px;transition:width .4s ease}
+
+/* ── FOOTER ──────────────────────────────────────────────────────────────── */
+.footer{text-align:center;font-size:10px;color:var(--text3);padding:20px 24px;border-top:1px solid var(--border);margin-top:12px;line-height:1.8}
+.footer a{color:var(--text2);text-decoration:none}
+.footer a:hover{color:var(--accent)}
+
+/* ── SUB TABS ────────────────────────────────────────────────────────────── */
+.sub-tab-nav{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+.sub-tab-btn{padding:5px 14px;font-size:11px;font-weight:500;color:var(--text3);border:1px solid var(--border);background:var(--surface2);border-radius:20px;cursor:pointer;transition:all .15s;font-family:'DM Sans',sans-serif}
+.sub-tab-btn.active{background:var(--accent);color:#000;border-color:var(--accent)}
+.sub-tab-content{display:none}.sub-tab-content.active{display:block}
+</style>
+<body>
+
+
+<!-- ── INTRO PANEL ─────────────────────────────────────────────────────────── -->
+<div class="intro-wrap">
+<div class="intro-card">
+  <div class="intro-top">
+    <div>
+      <div class="intro-title">Project Harmony — Conference & Live Event Edition</div>
+      <div class="intro-sub">
+        Designed &amp; built by <strong>Christy Crowl&reg; Music &amp; Media</strong> &nbsp;&middot;&nbsp; Music Producer &middot; Creative Systems Designer &middot; AI Workflow Architect &nbsp;&middot;&nbsp;
+        <a href="https://www.linkedin.com/in/christycrowl" target="_blank">linkedin.com/in/christycrowl</a> &nbsp;&middot;&nbsp; <a href="https://christycrowl.ai" target="_blank">christycrowl.ai</a>
+      </div>
+      <span class="intro-tag">Prototype &mdash; Conference &amp; Live Event Edition</span>
+    </div>
+  </div>
+  <div class="intro-body">
+    <div>
+      <div class="intro-sec-lbl">Built for Executive Producers</div>
+      <p class="intro-text">Music and audio are invisible to most conference Executive Producers — until they aren't. A speaker who submits their walkout song the morning of the show. A house band that hasn't received the cue sheet. A livestream team broadcasting a track that isn't licensed for recording. An A/V company waiting on stems that don't exist yet.</p>
+      <p class="intro-text">Project Harmony makes every music and audio dependency visible — before it becomes a live problem in front of 15,000 people. This prototype demonstrates what an EP-facing music production OS looks like for flagship conferences and large-scale live events.</p>
+      <div class="intro-alert" id="intro-brief-alert">
+        <strong>⚠ Default state: No music brief submitted.</strong> Every downstream team is operating with zero music information. Move to the Music Brief tab to submit the brief and watch the cascade resolve in real time.
+      </div>
+    </div>
+    <div>
+      <div class="intro-sec-lbl">Five modules</div>
+      <ul class="module-list">
+        <li><span class="module-num">1</span><span><strong>Risk Dashboard</strong> — 4-phase approval simulation with "no brief" cascade<span class="mod-live">Live</span></span></li>
+        <li><span class="module-num">2</span><span><strong>Speaker Music Matrix</strong> — Every speaker/session, walkout cue, licensing status, and delivery state<span class="mod-live">Live</span></span></li>
+        <li><span class="module-num">3</span><span><strong>Budget Tracker</strong> — Conference music budget vs. actuals with editable spend<span class="mod-live">Live</span></span></li>
+        <li><span class="module-num">4</span><span><strong>Delivery Specs</strong> — What every team needs, in what format, by when — in EP language<span class="mod-live">Live</span></span></li>
+        <li><span class="module-num">5</span><span><strong>Music Brief</strong> — Structured intake that resolves the cascade when completed<span class="mod-live">Live</span></span></li>
+      </ul>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ── APP HEADER ──────────────────────────────────────────────────────────── -->
+<div class="app-header">
+  <div class="app-header-left">
+    <h1>Project Harmony</h1>
+    <div class="sub">Conference &amp; Large-Scale Live Event Music OS &nbsp;&mdash;&nbsp; Flagship 4-Day Event Simulation</div>
+  </div>
+  <span class="app-header-badge">Prototype &nbsp;&middot;&nbsp; &copy; 2026 Christy Crowl&reg; Music &amp; Media &nbsp;&middot;&nbsp; All rights reserved</span>
+</div>
+
+<!-- ── TAB NAV ─────────────────────────────────────────────────────────────── -->
+<nav class="tab-nav">
+  <button class="tab-btn active" onclick="showTab('risk',this)">⬡ Risk Dashboard</button>
+  <button class="tab-btn" onclick="showTab('matrix',this)">♪ Speaker Music Matrix</button>
+  <button class="tab-btn" onclick="showTab('budget',this)">$ Budget Tracker</button>
+  <button class="tab-btn" onclick="showTab('delivery',this)">→ Delivery Specs</button>
+  <button class="tab-btn" onclick="showTab('brief',this)">✎ Music Brief</button>
+</nav>
+
+<!-- ══════════════════════════════════════════════════ TAB 1: RISK DASHBOARD -->
+<div id="tab-risk" class="tab-content active">
+
+<div class="brief-alert" id="risk-brief-banner">
+  <div class="icon">⚠</div>
+  <div class="brief-alert-body">
+    <div class="brief-alert-title">No Music Brief Submitted — All Teams at Risk</div>
+    <div class="brief-alert-text">The Music Brief has not been submitted. Every downstream production team — A/V, Livestream, Broadcast, House Band, Stage Management, and Licensing — is operating with zero music information. This is the most common cause of last-minute production emergencies at large-scale events. <strong style="color:#FFB0B0">Submit the Music Brief to resolve this cascade.</strong></div>
+  </div>
+</div>
+
+<div class="metrics">
+  <div class="metric"><div class="mlabel">Brief Status</div><div class="mval crit" id="m-brief">Missing</div><div class="msub">Primary risk driver</div></div>
+  <div class="metric"><div class="mlabel">Approval Delay</div><div class="mval ok" id="m-delay">None</div><div class="msub" id="m-delay-sub">All gates on time</div></div>
+  <div class="metric"><div class="mlabel">Open Approvals</div><div class="mval" id="m-open">4</div><div class="msub">Across all phases</div></div>
+  <div class="metric"><div class="mlabel">Teams at Risk</div><div class="mval crit" id="m-risk">10</div><div class="msub" id="m-risk-sub">No brief submitted</div></div>
+  <div class="metric"><div class="mlabel">Rework Days</div><div class="mval crit" id="m-rework">—</div><div class="msub">Brief required to calculate</div></div>
+</div>
+
+<div class="overlap-alert" id="overlap-alert"></div>
+
+<div class="slider-card">
+  <div class="section-lbl">Executive approval gates — simulate timing impact per phase</div>
+  <div class="appr-gates" id="appr-gates"></div>
+  <div class="phase-sliders">
+    <div class="phase-slider-block psb-pre">
+      <div class="phase-label pl-pre">◆ Phase 1 — Pre-Production &nbsp;W1–W6 &nbsp;|&nbsp; On time: W6</div>
+      <div class="slider-row">
+        <label>Contracts &amp; brief approval week:</label>
+        <input type="range" min="1" max="11" value="6" step="1" id="sl-p1" class="sl-pre" oninput="updateAll()">
+        <span class="sval" id="sv-p1">W6 <span class="pill p-ok">on time</span></span>
+      </div>
+    </div>
+    <div class="phase-slider-block psb-prod">
+      <div class="phase-label pl-prod">◆ Phase 2 — Production &nbsp;W7–W11 &nbsp;|&nbsp; On time: W11</div>
+      <div class="slider-row">
+        <label>Music delivery approval week:</label>
+        <input type="range" min="6" max="12" value="11" step="1" id="sl-p2" class="sl-prod" oninput="updateAll()">
+        <span class="sval" id="sv-p2">W11 <span class="pill p-ok">on time</span></span>
+      </div>
+    </div>
+    <div class="phase-slider-block psb-install">
+      <div class="phase-label pl-install">◆ Phase 3 — Install &amp; Rehearsals &nbsp;W12 &nbsp;|&nbsp; On time: W12</div>
+      <div class="slider-row">
+        <label>Tech rehearsal sign-off week:</label>
+        <input type="range" min="11" max="14" value="12" step="1" id="sl-p3" class="sl-install" oninput="updateAll()">
+        <span class="sval" id="sv-p3">W12 <span class="pill p-ok">on time</span></span>
+      </div>
+    </div>
+    <div class="phase-slider-block psb-live">
+      <div class="phase-label pl-live">◆ Phase 4 — Live Week &nbsp;W13 &nbsp;|&nbsp; Day-of approvals</div>
+      <div class="slider-row">
+        <label>Day-of change requests (days late):</label>
+        <input type="range" min="0" max="4" value="0" step="1" id="sl-p4" class="sl-live" oninput="updateAll()">
+        <span class="sval" id="sv-p4">Day 1 <span class="pill p-ok">on time</span></span>
+      </div>
+    </div>
+    <div class="phase-slider-block psb-master">
+      <div class="phase-label pl-master">◆ Master Override — apply global delay to all phases</div>
+      <div class="slider-row">
+        <label>Global delay (weeks):</label>
+        <input type="range" min="0" max="6" value="0" step="1" id="sl-master" class="sl-master" oninput="updateMaster()">
+        <span class="sval" id="sv-master">0w <span class="pill p-pend">no delay</span></span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section-lbl" style="margin-bottom:8px">Production timeline — 13 weeks to event</div>
+<div class="tl-outer">
+  <div class="tl-phase-hdr"><div class="tl-ph-l">Phase</div><div class="tl-ph-bands" id="phase-bands"></div></div>
+  <div class="tl-wks"><div class="tl-wl">Week</div><div class="tl-wr" id="week-ticks"></div></div>
+  <div id="tl-rows"></div>
+</div>
+
+<div class="panels">
+  <div class="panel"><div class="panel-hd">Music Brief Status</div><div class="panel-body" id="brief-panel"></div></div>
+  <div class="panel"><div class="panel-hd">Change Request Log</div><div class="panel-body" id="change-panel"></div></div>
+  <div class="panel"><div class="panel-hd">Contract Status</div><div class="panel-body" id="contract-panel"></div></div>
+</div>
+
+<div class="section-lbl" style="margin-bottom:8px">Downstream team cascade — impact by brief &amp; approval timing</div>
+<div class="cascade-outer">
+  <div class="cascade-hd" style="grid-template-columns:1.3fr 1.5fr 0.6fr 0.6fr 0.6fr 0.6fr 0.9fr">
+    <div>Team</div><div>Music Dependency</div>
+    <div style="text-align:center;color:var(--blue)">P1<br><small>Pre</small></div>
+    <div style="text-align:center;color:var(--accent)">P2<br><small>Prod</small></div>
+    <div style="text-align:center;color:var(--purple)">P3<br><small>Install</small></div>
+    <div style="text-align:center;color:var(--green)">P4<br><small>Live</small></div>
+    <div style="text-align:right">Status</div>
+  </div>
+  <div id="cascade-rows"></div>
+</div>
+
+</div><!-- /tab-risk -->
+
+<!-- ════════════════════════════════════════════ TAB 2: SPEAKER MUSIC MATRIX -->
+<div id="tab-matrix" class="tab-content">
+
+<div class="brief-alert" id="matrix-brief-banner">
+  <div class="icon">⚠</div>
+  <div class="brief-alert-body">
+    <div class="brief-alert-title">Music Brief Not Submitted — Speaker Music Status Unknown</div>
+    <div class="brief-alert-text">Until the Music Brief is submitted, speaker music requests cannot be collected, licensing cannot be cleared, and no delivery confirmations can be issued. Every entry below reflects the default "not submitted" state.</div>
+  </div>
+</div>
+
+<div id="matrix-event-header" style="display:none;margin-bottom:12px;padding:10px 14px;background:var(--surface2);border:1px solid var(--border);border-radius:8px;font-size:12px;color:var(--text2);border-left:3px solid var(--accent)"><strong id="matrix-event-name" style="color:var(--text)"></strong> &nbsp;&middot;&nbsp; <span id="matrix-event-dates"></span> &nbsp;&middot;&nbsp; <span id="matrix-event-venue"></span> &nbsp;&middot;&nbsp; <span id="matrix-event-tone" style="color:var(--accent)"></span></div>
+<div class="matrix-legend">
+  <div class="ml-item"><span class="status-dot sd-ok"></span>Confirmed &amp; delivered</div>
+  <div class="ml-item"><span class="status-dot sd-warn"></span>Requested — pending clearance</div>
+  <div class="ml-item"><span class="status-dot sd-miss"></span>Not submitted — at risk</div>
+  <div class="ml-item"><div class="lic-flag lic-ok" style="font-size:9px">ROOM ✓</div>&nbsp;Room play cleared</div>
+  <div class="ml-item"><div class="lic-flag lic-warn" style="font-size:9px">STREAM ⚠</div>&nbsp;Stream license needed</div>
+  <div class="ml-item"><div class="lic-flag lic-no" style="font-size:9px">BROADCAST ✗</div>&nbsp;Broadcast not cleared</div>
+</div>
+
+<div id="matrix-content"></div>
+
+</div><!-- /tab-matrix -->
+
+<!-- ══════════════════════════════════════════════════ TAB 3: BUDGET TRACKER -->
+<div id="tab-budget" class="tab-content">
+<div class="section-lbl" style="margin-bottom:12px">Music &amp; audio production budget — flagship 4-day conference</div>
+<div id="budget-event-header" style="display:none;margin-bottom:12px;padding:10px 14px;background:var(--surface2);border:1px solid var(--border);border-radius:8px;font-size:12px;color:var(--text2);border-left:3px solid var(--accent)"><strong id="budget-event-name" style="color:var(--text)"></strong> &nbsp;&middot;&nbsp; <span id="budget-event-dates"></span> &nbsp;&middot;&nbsp; <span id="budget-event-venue"></span></div>
+<div class="budget-metrics">
+  <div class="bmet">
+    <div class="bmet-label">Music Director / Supervisor Fee</div>
+    <div class="bmet-vals"><span class="bmet-actual" id="bm-md-actual">$0</span><span class="bmet-budget" id="bm-md-budget">of $0</span></div>
+    <div class="progress-bar"><div class="progress-fill pf-ok" id="bm-md-bar" style="width:0%"></div></div>
+    <div class="bmet-pct" id="bm-md-pct">Enter budget amounts above</div>
+  </div>
+  <div class="bmet">
+    <div class="bmet-label">Music Production Labor</div>
+    <div class="bmet-vals"><span class="bmet-actual" id="bm-labor-actual">$0</span><span class="bmet-budget" id="bm-labor-budget">of $0</span></div>
+    <div class="progress-bar"><div class="progress-fill pf-ok" id="bm-labor-bar" style="width:0%"></div></div>
+    <div class="bmet-pct" id="bm-labor-pct">Enter budget amounts above</div>
+  </div>
+  <div class="bmet" style="border-color:var(--accent)">
+    <div class="bmet-label" style="color:var(--accent)">Total Music Budget <span style="font-size:10px;font-weight:400;color:var(--text3)">(enter your envelope)</span></div>
+    <div style="display:flex;align-items:center;gap:6px;margin-bottom:8px">
+      <span style="font-size:13px;color:var(--text3)">$</span>
+      <input type="text" id="budget-envelope" placeholder="e.g. 200000"
+        style="font-size:18px;font-weight:600;font-family:'DM Mono',monospace;background:transparent;border:none;border-bottom:2px solid var(--accent);color:var(--text);width:100%;outline:none;padding:2px 0"
+        oninput="recalc()">
+    </div>
+    <div class="progress-bar"><div class="progress-fill pf-ok" id="bm-total-bar" style="width:0%"></div></div>
+    <div class="bmet-pct" id="bm-total-pct">Enter your total budget above</div>
+  </div>
+</div>
+<div class="section-lbl" style="margin-bottom:8px">Category breakdown — enter your budget and actuals in each field</div>
+<table class="budget-table" id="budget-table">
+<thead>
+<tr>
+  <th style="min-width:220px">Category</th>
+  <th class="num">Budget<br><small style="font-weight:400;text-transform:none">enter amount</small></th>
+  <th class="num">Pre-Event<br><small style="font-weight:400;text-transform:none">W1–W6</small></th>
+  <th class="num">Production<br><small style="font-weight:400;text-transform:none">W7–W11</small></th>
+  <th class="num">On-Site<br><small style="font-weight:400;text-transform:none">W12–W13</small></th>
+  <th class="num">Total Actual</th>
+  <th class="num">Remaining</th>
+  <th class="num">Status</th>
+</tr>
+</thead>
+<tbody id="budget-tbody"></tbody>
+</table>
+</div><!-- /tab-budget -->
+
+<!-- ════════════════════════════════════════════════ TAB 4: DELIVERY SPECS -->
+<div id="tab-delivery" class="tab-content">
+
+<div class="why-box">
+  <strong>For Executive Producers:</strong> This tab shows what the Music &amp; Audio team needs to deliver to every partner, in what format, and by which week — and what happens operationally if those deliveries are late. Each row includes an EP note explaining why it matters in plain language.
+</div>
+
+<!-- GROUP 1 -->
+<div class="delivery-group-hdr dgh-exec">◆ Group 1 — Executive Approvers &amp; Creative Leadership</div>
+<table class="delivery-table" style="margin-bottom:20px">
+<thead><tr>
+  <th style="min-width:160px">Recipient</th><th>Deliverable</th><th>Format</th>
+  <th style="width:80px;text-align:center">By Week</th>
+  <th style="width:110px;text-align:center">Approval Layer</th>
+  <th style="width:110px;text-align:right">Status</th>
+</tr></thead>
+<tbody>
+<tr><td class="team">Executive Producer<div class="ep-tip">Needs to confirm tone, pacing, and overall music vision before production begins</div></td><td>Music brief summary + sample tracks for each stage</td><td><span class="fmt">.MP3 / streaming links, .PDF brief</span></td><td class="wk" style="padding:4px 8px"><select class="del-select wk-select"><option value="W1">W1</option><option value="W2">W2</option><option value="W3"  selected>W3</option><option value="W4">W4</option><option value="W5">W5</option><option value="W6">W6</option><option value="W7">W7</option><option value="W8">W8</option><option value="W9">W9</option><option value="W10">W10</option><option value="W11">W11</option><option value="W12">W12</option><option value="W13">W13</option><option value="Live">Live Week</option><option value="TBD">TBD</option></select></td><td style="text-align:center;padding:4px 8px"><select class="del-select ap-brief" onchange="this.className='del-select '+apSelCls(this.value)"><option value="">— Select —</option><option value="Brief approval" selected>Brief approval</option><option value="Creative approval">Creative approval</option><option value="Speaker approval">Speaker approval</option><option value="Brand approval">Brand approval</option><option value="Legal approval">Legal approval</option><option value="Critical">Critical</option><option value="High">High</option><option value="Medium">Medium</option><option value="Low">Low</option></select></td><td style="text-align:right;padding:4px 8px"><input class="del-status-input" type="text" value="Pending brief" placeholder="Status / notes"></td></tr>
+<tr><td class="team">Creative Director / Show Director<div class="ep-tip">Must confirm opening / closing / transition music before A/V begins programming</div></td><td>Main stage music rundown + key cue timings</td><td><span class="fmt">.PDF rundown, .MP3 samples</span></td><td class="wk" style="padding:4px 8px"><select class="del-select wk-select"><option value="W1">W1</option><option value="W2">W2</option><option value="W3">W3</option><option value="W4">W4</option><option value="W5"  selected>W5</option><option value="W6">W6</option><option value="W7">W7</option><option value="W8">W8</option><option value="W9">W9</option><option value="W10">W10</option><option value="W11">W11</option><option value="W12">W12</option><option value="W13">W13</option><option value="Live">Live Week</option><option value="TBD">TBD</option></select></td><td style="text-align:center;padding:4px 8px"><select class="del-select ap-creative" onchange="this.className='del-select '+apSelCls(this.value)"><option value="">— Select —</option><option value="Brief approval">Brief approval</option><option value="Creative approval" selected>Creative approval</option><option value="Speaker approval">Speaker approval</option><option value="Brand approval">Brand approval</option><option value="Legal approval">Legal approval</option><option value="Critical">Critical</option><option value="High">High</option><option value="Medium">Medium</option><option value="Low">Low</option></select></td><td style="text-align:right;padding:4px 8px"><input class="del-status-input" type="text" value="Pending" placeholder="Status / notes"></td></tr>
+<tr><td class="team">Talent / Speaker Management<div class="ep-tip">Each speaker's walkout music must be confirmed and licensed before rehearsals — surprises here go live on stage</div></td><td>Speaker music request form + confirmation for each act</td><td><span class="fmt">.PDF / online form, .MP3 confirmations</span></td><td class="wk" style="padding:4px 8px"><select class="del-select wk-select"><option value="W1">W1</option><option value="W2">W2</option><option value="W3">W3</option><option value="W4"  selected>W4</option><option value="W5">W5</option><option value="W6">W6</option><option value="W7">W7</option><option value="W8">W8</option><option value="W9">W9</option><option value="W10">W10</option><option value="W11">W11</option><option value="W12">W12</option><option value="W13">W13</option><option value="Live">Live Week</option><option value="TBD">TBD</option></select></td><td style="text-align:center;padding:4px 8px"><select class="del-select ap-medium" onchange="this.className='del-select '+apSelCls(this.value)"><option value="">— Select —</option><option value="Brief approval">Brief approval</option><option value="Creative approval">Creative approval</option><option value="Speaker approval" selected>Speaker approval</option><option value="Brand approval">Brand approval</option><option value="Legal approval">Legal approval</option><option value="Critical">Critical</option><option value="High">High</option><option value="Medium">Medium</option><option value="Low">Low</option></select></td><td style="text-align:right;padding:4px 8px"><input class="del-status-input" type="text" value="Pending" placeholder="Status / notes"></td></tr>
+<tr><td class="team">Sponsor / Brand Partners<div class="ep-tip">Sponsor activation music must be cleared separately — their branded content carries its own licensing obligations</div></td><td>Sponsor activation music brief + licensing confirmation</td><td><span class="fmt">.MP3, .PDF licensing summary</span></td><td class="wk" style="padding:4px 8px"><select class="del-select wk-select"><option value="W1">W1</option><option value="W2">W2</option><option value="W3">W3</option><option value="W4">W4</option><option value="W5"  selected>W5</option><option value="W6">W6</option><option value="W7">W7</option><option value="W8">W8</option><option value="W9">W9</option><option value="W10">W10</option><option value="W11">W11</option><option value="W12">W12</option><option value="W13">W13</option><option value="Live">Live Week</option><option value="TBD">TBD</option></select></td><td style="text-align:center;padding:4px 8px"><select class="del-select ap-medium" onchange="this.className='del-select '+apSelCls(this.value)"><option value="">— Select —</option><option value="Brief approval">Brief approval</option><option value="Creative approval">Creative approval</option><option value="Speaker approval">Speaker approval</option><option value="Brand approval" selected>Brand approval</option><option value="Legal approval">Legal approval</option><option value="Critical">Critical</option><option value="High">High</option><option value="Medium">Medium</option><option value="Low">Low</option></select></td><td style="text-align:right;padding:4px 8px"><input class="del-status-input" type="text" value="On schedule" placeholder="Status / notes"></td></tr>
+<tr><td class="team">Legal / Licensing Counsel<div class="ep-tip">Room play, livestream, broadcast, and post-event recording each require different licenses — this is not one clearance</div></td><td>Full cue sheet + licensing package for all use types</td><td><span class="fmt">.PDF cue sheet, .XLSX rights matrix</span></td><td class="wk" style="padding:4px 8px"><select class="del-select wk-select"><option value="W1">W1</option><option value="W2">W2</option><option value="W3">W3</option><option value="W4">W4</option><option value="W5">W5</option><option value="W6">W6</option><option value="W7">W7</option><option value="W8"  selected>W8</option><option value="W9">W9</option><option value="W10">W10</option><option value="W11">W11</option><option value="W12">W12</option><option value="W13">W13</option><option value="Live">Live Week</option><option value="TBD">TBD</option></select></td><td style="text-align:center;padding:4px 8px"><select class="del-select ap-legal" onchange="this.className='del-select '+apSelCls(this.value)"><option value="">— Select —</option><option value="Brief approval">Brief approval</option><option value="Creative approval">Creative approval</option><option value="Speaker approval">Speaker approval</option><option value="Brand approval">Brand approval</option><option value="Legal approval" selected>Legal approval</option><option value="Critical">Critical</option><option value="High">High</option><option value="Medium">Medium</option><option value="Low">Low</option></select></td><td style="text-align:right;padding:4px 8px"><input class="del-status-input" type="text" value="On schedule" placeholder="Status / notes"></td></tr>
+</tbody></table>
+
+<!-- GROUP 2 -->
+<div class="delivery-group-hdr dgh-prod">◆ Group 2 — Production &amp; Event Operations</div>
+<table class="delivery-table" style="margin-bottom:20px">
+<thead><tr>
+  <th style="min-width:160px">Team</th><th>Deliverable from Music Dept</th><th>Format</th>
+  <th style="width:80px;text-align:center">By Week</th>
+  <th style="width:100px;text-align:center">Sensitivity</th>
+  <th style="width:110px;text-align:right">Status</th>
+</tr></thead>
+<tbody>
+<tr><td class="team">A/V Production Company<div class="ep-tip">Your A/V partner cannot program show control, transitions, or speaker cues without confirmed music files — this blocks their entire build</div></td><td>Full show music cue sheet + all audio files</td><td><span class="fmt">Stereo WAV 48k/24bit, .PDF cue sheet</span></td><td class="wk" style="padding:4px 8px"><select class="del-select wk-select"><option value="W1">W1</option><option value="W2">W2</option><option value="W3">W3</option><option value="W4">W4</option><option value="W5">W5</option><option value="W6">W6</option><option value="W7">W7</option><option value="W8">W8</option><option value="W9"  selected>W9</option><option value="W10">W10</option><option value="W11">W11</option><option value="W12">W12</option><option value="W13">W13</option><option value="Live">Live Week</option><option value="TBD">TBD</option></select></td><td style="text-align:center;padding:4px 8px"><select class="del-select ap-high" onchange="this.className='del-select '+apSelCls(this.value)"><option value="">— Select —</option><option value="Brief approval">Brief approval</option><option value="Creative approval">Creative approval</option><option value="Speaker approval">Speaker approval</option><option value="Brand approval">Brand approval</option><option value="Legal approval">Legal approval</option><option value="Critical" selected>Critical</option><option value="High">High</option><option value="Medium">Medium</option><option value="Low">Low</option></select></td><td style="text-align:right;padding:4px 8px"><input class="del-status-input" type="text" value="Awaiting brief" placeholder="Status / notes"></td></tr>
+<tr><td class="team">Stage Management<div class="ep-tip">Stage managers call every cue live — they need the rundown weeks before the event, not the day before</div></td><td>Full cue rundown with timings + music file list</td><td><span class="fmt">.PDF rundown, .MP3 reference files</span></td><td class="wk" style="padding:4px 8px"><select class="del-select wk-select"><option value="W1">W1</option><option value="W2">W2</option><option value="W3">W3</option><option value="W4">W4</option><option value="W5">W5</option><option value="W6">W6</option><option value="W7">W7</option><option value="W8">W8</option><option value="W9">W9</option><option value="W10"  selected>W10</option><option value="W11">W11</option><option value="W12">W12</option><option value="W13">W13</option><option value="Live">Live Week</option><option value="TBD">TBD</option></select></td><td style="text-align:center;padding:4px 8px"><select class="del-select ap-high" onchange="this.className='del-select '+apSelCls(this.value)"><option value="">— Select —</option><option value="Brief approval">Brief approval</option><option value="Creative approval">Creative approval</option><option value="Speaker approval">Speaker approval</option><option value="Brand approval">Brand approval</option><option value="Legal approval">Legal approval</option><option value="Critical">Critical</option><option value="High" selected>High</option><option value="Medium">Medium</option><option value="Low">Low</option></select></td><td style="text-align:right;padding:4px 8px"><input class="del-status-input" type="text" value="Awaiting brief" placeholder="Status / notes"></td></tr>
+<tr><td class="team">DJ / Music Director<div class="ep-tip">If you have a DJ or Music Director, they need the full rundown, speaker preferences, and house style guide well before they arrive on site</div></td><td>Event music style guide + speaker preferences + set times</td><td><span class="fmt">.PDF style guide, .MP3 reference set</span></td><td class="wk" style="padding:4px 8px"><select class="del-select wk-select"><option value="W1">W1</option><option value="W2">W2</option><option value="W3">W3</option><option value="W4">W4</option><option value="W5">W5</option><option value="W6">W6</option><option value="W7">W7</option><option value="W8"  selected>W8</option><option value="W9">W9</option><option value="W10">W10</option><option value="W11">W11</option><option value="W12">W12</option><option value="W13">W13</option><option value="Live">Live Week</option><option value="TBD">TBD</option></select></td><td style="text-align:center;padding:4px 8px"><select class="del-select ap-high" onchange="this.className='del-select '+apSelCls(this.value)"><option value="">— Select —</option><option value="Brief approval">Brief approval</option><option value="Creative approval">Creative approval</option><option value="Speaker approval">Speaker approval</option><option value="Brand approval">Brand approval</option><option value="Legal approval">Legal approval</option><option value="Critical">Critical</option><option value="High" selected>High</option><option value="Medium">Medium</option><option value="Low">Low</option></select></td><td style="text-align:right;padding:4px 8px"><input class="del-status-input" type="text" value="On schedule" placeholder="Status / notes"></td></tr>
+<tr><td class="team">House Band<div class="ep-tip">Live bands need charts, keys, and set lists weeks in advance — day-of charts create errors heard by everyone in the room</div></td><td>Sheet music / charts + set list + speaker walk-on keys</td><td><span class="fmt">.PDF charts, .MP3 demo recordings</span></td><td class="wk" style="padding:4px 8px"><select class="del-select wk-select"><option value="W1">W1</option><option value="W2">W2</option><option value="W3">W3</option><option value="W4">W4</option><option value="W5">W5</option><option value="W6">W6</option><option value="W7"  selected>W7</option><option value="W8">W8</option><option value="W9">W9</option><option value="W10">W10</option><option value="W11">W11</option><option value="W12">W12</option><option value="W13">W13</option><option value="Live">Live Week</option><option value="TBD">TBD</option></select></td><td style="text-align:center;padding:4px 8px"><select class="del-select ap-high" onchange="this.className='del-select '+apSelCls(this.value)"><option value="">— Select —</option><option value="Brief approval">Brief approval</option><option value="Creative approval">Creative approval</option><option value="Speaker approval">Speaker approval</option><option value="Brand approval">Brand approval</option><option value="Legal approval">Legal approval</option><option value="Critical">Critical</option><option value="High" selected>High</option><option value="Medium">Medium</option><option value="Low">Low</option></select></td><td style="text-align:right;padding:4px 8px"><input class="del-status-input" type="text" value="On schedule" placeholder="Status / notes"></td></tr>
+<tr><td class="team">Green Room / Talent Relations<div class="ep-tip">Speaker green room music creates first impressions — it should reflect the brand, be licensed, and match the speaker's preferences</div></td><td>Green room playlist + speaker-specific BGM preferences</td><td><span class="fmt">Streaming playlist links or .MP3 files</span></td><td class="wk" style="padding:4px 8px"><select class="del-select wk-select"><option value="W1">W1</option><option value="W2">W2</option><option value="W3">W3</option><option value="W4">W4</option><option value="W5">W5</option><option value="W6">W6</option><option value="W7">W7</option><option value="W8">W8</option><option value="W9">W9</option><option value="W10">W10</option><option value="W11"  selected>W11</option><option value="W12">W12</option><option value="W13">W13</option><option value="Live">Live Week</option><option value="TBD">TBD</option></select></td><td style="text-align:center;padding:4px 8px"><select class="del-select ap-medium" onchange="this.className='del-select '+apSelCls(this.value)"><option value="">— Select —</option><option value="Brief approval">Brief approval</option><option value="Creative approval">Creative approval</option><option value="Speaker approval">Speaker approval</option><option value="Brand approval">Brand approval</option><option value="Legal approval">Legal approval</option><option value="Critical">Critical</option><option value="High">High</option><option value="Medium" selected>Medium</option><option value="Low">Low</option></select></td><td style="text-align:right;padding:4px 8px"><input class="del-status-input" type="text" value="On schedule" placeholder="Status / notes"></td></tr>
+<tr><td class="team">Sponsor Activation Team<div class="ep-tip">Sponsor activations often bring their own music — it must be reviewed and cleared to avoid conflicts with room licenses</div></td><td>Sponsor music review + licensing confirmation per activation</td><td><span class="fmt">.PDF per activation, .MP3 files</span></td><td class="wk" style="padding:4px 8px"><select class="del-select wk-select"><option value="W1">W1</option><option value="W2">W2</option><option value="W3">W3</option><option value="W4">W4</option><option value="W5">W5</option><option value="W6">W6</option><option value="W7">W7</option><option value="W8"  selected>W8</option><option value="W9">W9</option><option value="W10">W10</option><option value="W11">W11</option><option value="W12">W12</option><option value="W13">W13</option><option value="Live">Live Week</option><option value="TBD">TBD</option></select></td><td style="text-align:center;padding:4px 8px"><select class="del-select ap-medium" onchange="this.className='del-select '+apSelCls(this.value)"><option value="">— Select —</option><option value="Brief approval">Brief approval</option><option value="Creative approval">Creative approval</option><option value="Speaker approval">Speaker approval</option><option value="Brand approval">Brand approval</option><option value="Legal approval">Legal approval</option><option value="Critical">Critical</option><option value="High">High</option><option value="Medium" selected>Medium</option><option value="Low">Low</option></select></td><td style="text-align:right;padding:4px 8px"><input class="del-status-input" type="text" value="On schedule" placeholder="Status / notes"></td></tr>
+</tbody></table>
+
+<!-- GROUP 3 -->
+<div class="delivery-group-hdr dgh-tech">◆ Group 3 — Technical Production &amp; Broadcast</div>
+<table class="delivery-table" style="margin-bottom:20px">
+<thead><tr>
+  <th style="min-width:160px">Team</th><th>Deliverable from Music Dept</th><th>Format</th>
+  <th style="width:80px;text-align:center">By Week</th>
+  <th style="width:100px;text-align:center">Sensitivity</th>
+  <th style="width:110px;text-align:right">Status</th>
+</tr></thead>
+<tbody>
+<tr><td class="team">Livestream Team<div class="ep-tip">Music that's legal in the room is NOT automatically legal to stream — streaming requires separate synchronization licenses for every track</div></td><td>Livestream-cleared music files + DMCA-safe BGM package</td><td><span class="fmt">Stereo WAV or .MP3 320k, streaming license docs</span></td><td class="wk" style="padding:4px 8px"><select class="del-select wk-select"><option value="W1">W1</option><option value="W2">W2</option><option value="W3">W3</option><option value="W4">W4</option><option value="W5">W5</option><option value="W6">W6</option><option value="W7">W7</option><option value="W8">W8</option><option value="W9"  selected>W9</option><option value="W10">W10</option><option value="W11">W11</option><option value="W12">W12</option><option value="W13">W13</option><option value="Live">Live Week</option><option value="TBD">TBD</option></select></td><td style="text-align:center;padding:4px 8px"><select class="del-select ap-high" onchange="this.className='del-select '+apSelCls(this.value)"><option value="">— Select —</option><option value="Brief approval">Brief approval</option><option value="Creative approval">Creative approval</option><option value="Speaker approval">Speaker approval</option><option value="Brand approval">Brand approval</option><option value="Legal approval">Legal approval</option><option value="Critical" selected>Critical</option><option value="High">High</option><option value="Medium">Medium</option><option value="Low">Low</option></select></td><td style="text-align:right;padding:4px 8px"><input class="del-status-input" type="text" value="Awaiting clearance" placeholder="Status / notes"></td></tr>
+<tr><td class="team">Broadcast / Recording<div class="ep-tip">Broadcast and post-event recording require master-use and sync licenses — these take the longest to clear and must start earliest</div></td><td>Broadcast license package + cleared master files</td><td><span class="fmt">Broadcast WAV files, .PDF license package</span></td><td class="wk" style="padding:4px 8px"><select class="del-select wk-select"><option value="W1">W1</option><option value="W2">W2</option><option value="W3">W3</option><option value="W4">W4</option><option value="W5">W5</option><option value="W6">W6</option><option value="W7"  selected>W7</option><option value="W8">W8</option><option value="W9">W9</option><option value="W10">W10</option><option value="W11">W11</option><option value="W12">W12</option><option value="W13">W13</option><option value="Live">Live Week</option><option value="TBD">TBD</option></select></td><td style="text-align:center;padding:4px 8px"><select class="del-select ap-high" onchange="this.className='del-select '+apSelCls(this.value)"><option value="">— Select —</option><option value="Brief approval">Brief approval</option><option value="Creative approval">Creative approval</option><option value="Speaker approval">Speaker approval</option><option value="Brand approval">Brand approval</option><option value="Legal approval">Legal approval</option><option value="Critical" selected>Critical</option><option value="High">High</option><option value="Medium">Medium</option><option value="Low">Low</option></select></td><td style="text-align:right;padding:4px 8px"><input class="del-status-input" type="text" value="In progress" placeholder="Status / notes"></td></tr>
+<tr><td class="team">Venue Sound / Audio Engineer<div class="ep-tip">Venue engineers need stems and playback files before load-in — they cannot mix what they haven't received</div></td><td>Stereo + stem files for all playback cues + gain structure notes</td><td><span class="fmt">Stereo + stem WAV 48k/24bit, .PDF tech rider</span></td><td class="wk" style="padding:4px 8px"><select class="del-select wk-select"><option value="W1">W1</option><option value="W2">W2</option><option value="W3">W3</option><option value="W4">W4</option><option value="W5">W5</option><option value="W6">W6</option><option value="W7">W7</option><option value="W8">W8</option><option value="W9">W9</option><option value="W10">W10</option><option value="W11"  selected>W11</option><option value="W12">W12</option><option value="W13">W13</option><option value="Live">Live Week</option><option value="TBD">TBD</option></select></td><td style="text-align:center;padding:4px 8px"><select class="del-select ap-high" onchange="this.className='del-select '+apSelCls(this.value)"><option value="">— Select —</option><option value="Brief approval">Brief approval</option><option value="Creative approval">Creative approval</option><option value="Speaker approval">Speaker approval</option><option value="Brand approval">Brand approval</option><option value="Legal approval">Legal approval</option><option value="Critical">Critical</option><option value="High" selected>High</option><option value="Medium">Medium</option><option value="Low">Low</option></select></td><td style="text-align:right;padding:4px 8px"><input class="del-status-input" type="text" value="Awaiting files" placeholder="Status / notes"></td></tr>
+</tbody></table>
+
+</div><!-- /tab-delivery -->
+
+<!-- ═══════════════════════════════════════════════════ TAB 5: MUSIC BRIEF -->
+<div id="tab-brief" class="tab-content">
+
+<div class="brief-status-bar bsb-incomplete" id="brief-status-bar">
+  ⚠ &nbsp;Music Brief not submitted — complete all required fields below and click Submit Brief to resolve the production cascade.
+</div>
+<div class="brief-progress"><div class="brief-progress-fill" id="brief-progress-fill" style="width:0%"></div></div>
+
+<div class="brief-form">
+
+  <div class="brief-section">
+    <div class="brief-sec-title"><span class="brief-sec-icon">📋</span>Event Overview</div>
+    <div class="brief-field"><label>Event Name *</label><input type="text" id="bf-name" placeholder="e.g. FHL 2026 / Dreamforce / SXSW" oninput="updateBriefProgress()"></div>
+    <div class="brief-field"><label>Event Dates *</label><input type="text" id="bf-dates" placeholder="e.g. Oct 14–17, 2026" oninput="updateBriefProgress()"></div>
+    <div class="brief-field"><label>Venue / City *</label><input type="text" id="bf-venue" placeholder="e.g. Orange County Convention Center, Orlando" oninput="updateBriefProgress()"></div>
+    <div class="brief-field"><label>Expected Attendance</label><input type="text" id="bf-attendance" placeholder="e.g. 12,000 – 15,000"></div>
+  </div>
+
+  <div class="brief-section">
+    <div class="brief-sec-title"><span class="brief-sec-icon">🎵</span>Music Vision &amp; Tone</div>
+    <div class="brief-field"><label>Overall Music Direction *</label>
+      <select id="bf-tone" onchange="updateBriefProgress()">
+        <option value="">— Select tone —</option>
+        <option>High-energy / motivational / anthemic</option>
+        <option>Corporate / polished / brand-forward</option>
+        <option>Eclectic / festival / culture-forward</option>
+        <option>Intimate / speaker-led / minimal production</option>
+        <option>Pop / mainstream / broad appeal</option>
+        <option>Custom — see notes</option>
+      </select>
+    </div>
+    <div class="brief-field"><label>Reference Events or Artists</label><input type="text" id="bf-refs" placeholder="e.g. TED, Dreamforce, Tony Robbins UPW"></div>
+    <div class="brief-field"><label>Music to Avoid</label><textarea id="bf-avoid" placeholder="Genres, artists, or specific tracks to exclude..."></textarea></div>
+  </div>
+
+  <div class="brief-section">
+    <div class="brief-sec-title"><span class="brief-sec-icon">🎤</span>Speaker &amp; Performer Music</div>
+    <div class="brief-field"><label>Keynote / Headliner Walkout Music *</label><input type="text" id="bf-keynote" placeholder="e.g. 'Eye of the Tiger' — Survivor (confirm with speaker)" oninput="updateBriefProgress()"></div>
+    <div class="brief-field"><label>Opening Ceremony Music</label><input type="text" id="bf-opening" placeholder="e.g. Custom original, house band, DJ set..."></div>
+    <div class="brief-field"><label>Closing Ceremony Music</label><input type="text" id="bf-closing" placeholder="e.g. Walk-off anthem, closing DJ set..."></div>
+    <div class="brief-field"><label>Live Performer / House Band?</label>
+      <select id="bf-band">
+        <option value="">— Select —</option>
+        <option>Yes — full house band (3–7 piece)</option>
+        <option>Yes — DJ only</option>
+        <option>Yes — DJ + live hybrid</option>
+        <option>Yes — featured headline act</option>
+        <option>No — playback only</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="brief-section">
+    <div class="brief-sec-title"><span class="brief-sec-icon">📡</span>Broadcast &amp; Licensing Scope</div>
+    <div class="brief-field"><label>Live Streaming? *</label>
+      <select id="bf-stream" onchange="updateBriefProgress()">
+        <option value="">— Select —</option>
+        <option>Yes — full event livestream</option>
+        <option>Yes — select sessions only</option>
+        <option>No livestream</option>
+      </select>
+    </div>
+    <div class="brief-field"><label>Recording for Post / VOD?</label>
+      <select id="bf-record">
+        <option value="">— Select —</option>
+        <option>Yes — full recordings for post-production</option>
+        <option>Yes — highlight reel only</option>
+        <option>No recording</option>
+      </select>
+    </div>
+    <div class="brief-field"><label>Broadcast / TV / Paid Distribution?</label>
+      <select id="bf-broadcast">
+        <option value="">— Select —</option>
+        <option>Yes — broadcast or paid distribution</option>
+        <option>No</option>
+      </select>
+    </div>
+    <div class="brief-field"><label>Sponsor Music Activations?</label>
+      <select id="bf-sponsor">
+        <option value="">— Select —</option>
+        <option>Yes — sponsors supplying their own music</option>
+        <option>Yes — Music Dept supplying sponsor music</option>
+        <option>No sponsor music activations</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="brief-section full">
+    <div class="brief-sec-title"><span class="brief-sec-icon">🏟</span>Stages &amp; Rooms Requiring Music</div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:10px">
+      <label style="display:flex;align-items:center;gap:7px;font-size:12px;color:var(--text2);cursor:pointer"><input type="checkbox" id="bf-mainstage" onchange="updateBriefProgress()" style="accent-color:var(--accent)"> Main Stage</label>
+      <label style="display:flex;align-items:center;gap:7px;font-size:12px;color:var(--text2);cursor:pointer"><input type="checkbox" id="bf-evening" onchange="updateBriefProgress()" style="accent-color:var(--accent)"> Mainstage Evening Event</label>
+      <label style="display:flex;align-items:center;gap:7px;font-size:12px;color:var(--text2);cursor:pointer"><input type="checkbox" id="bf-breakout" onchange="updateBriefProgress()" style="accent-color:var(--accent)"> Breakout Tracks (3 rooms)</label>
+      <label style="display:flex;align-items:center;gap:7px;font-size:12px;color:var(--text2);cursor:pointer"><input type="checkbox" id="bf-vip" onchange="updateBriefProgress()" style="accent-color:var(--accent)"> VIP Experience</label>
+      <label style="display:flex;align-items:center;gap:7px;font-size:12px;color:var(--text2);cursor:pointer"><input type="checkbox" id="bf-afterparty" onchange="updateBriefProgress()" style="accent-color:var(--accent)"> After Party</label>
+      <label style="display:flex;align-items:center;gap:7px;font-size:12px;color:var(--text2);cursor:pointer"><input type="checkbox" id="bf-broadcast-studio" onchange="updateBriefProgress()" style="accent-color:var(--accent)"> Broadcast Studio</label>
+    </div>
+    <div class="brief-field"><label>Additional Notes for Music Director</label><textarea id="bf-notes" placeholder="Budget constraints, special requests, known speaker preferences, VIP considerations..."></textarea></div>
+    <button class="brief-complete-btn" onclick="submitBrief()">✓ Submit Music Brief</button>
+    <span style="font-size:11px;color:var(--text3);margin-left:12px" id="brief-submit-status"></span>
+  </div>
+
+</div>
+</div><!-- /tab-brief -->
+
+<div class="footer">
+  Project Harmony — Conference &amp; Live Event Music OS — Prototype v1<br>
+  Designed &amp; built by <a href="https://www.linkedin.com/in/christycrowl" target="_blank">Christy Crowl&reg; Music &amp; Media</a>
+  &nbsp;&middot;&nbsp; Original work — all rights reserved &nbsp;&middot;&nbsp;
+  <a href="https://www.linkedin.com/in/christycrowl" target="_blank">linkedin.com/in/christycrowl</a>
+</div>
+
+<script>
+
+function apSelCls(val){
+  if(!val)return 'del-select';
+  var v=val.toLowerCase();
+  if(v.includes('brief')||v.includes('creative'))return 'del-select ap-brief';
+  if(v.includes('legal')||v.includes('brand')||v.includes('speaker'))return 'del-select ap-creative';
+  if(v==='critical'||v==='high')return 'del-select ap-high';
+  return 'del-select ap-medium';
+}
+
+function licSelCls(val){
+  if(!val||val==='pending')return 'sel-pend';
+  if(val==='ok')return 'sel-ok';
+  if(val==='needed')return 'sel-needed';
+  if(val==='submitted')return 'sel-warn';
+  if(val==='na')return 'sel-na';
+  return 'sel-pend';
+}
+function stageValToSel(v){
+  if(v==='ok')return 'ok';
+  if(v==='warn')return 'needed';
+  if(v==='no'||v==='na')return 'na';
+  return 'pending';
+}
+function updateRowStatus(rowId){
+  var r=(document.getElementById('sel-room-'+rowId)||{}).value;
+  var s=(document.getElementById('sel-str-'+rowId)||{}).value;
+  var b=(document.getElementById('sel-brd-'+rowId)||{}).value;
+  var dot=document.getElementById('dot-'+rowId);
+  if(!dot)return;
+  var vals=[r,s,b].filter(function(v){return v&&v!=='na';});
+  if(vals.length===0){dot.className='status-dot sd-na';}
+  else if(vals.every(function(v){return v==='ok';})){dot.className='status-dot sd-ok';}
+  else if(vals.some(function(v){return v==='needed';})){dot.className='status-dot sd-crit';}
+  else if(vals.some(function(v){return v==='submitted';})){dot.className='status-dot sd-warn';}
+  else{dot.className='status-dot sd-pend';}
+  [['sel-room-'+rowId,r],['sel-str-'+rowId,s],['sel-brd-'+rowId,b]].forEach(function(pair){
+    var el=document.getElementById(pair[0]);if(el)el.className='lic-select '+licSelCls(pair[1]);
+  });
+}
+function buildMatrix(){
+  var mc=document.getElementById('matrix-content');
+  if(!mc)return;
+  var stageColors={'Main Stage':'var(--accent)','Mainstage Evening':'var(--purple)','Breakout Tracks (3 Rooms)':'var(--blue)','VIP Experience':'var(--teal)','After Party':'var(--green)','Broadcast Studio':'var(--red)'};
+  var html='';
+  for(var si=0;si<STAGES.length;si++){
+    var stage=STAGES[si];
+    var col=stageColors[stage.name]||'var(--text2)';
+    var rowsHtml='';
+    for(var sIdx=0;sIdx<stage.speakers.length;sIdx++){
+      var s=stage.speakers[sIdx];
+      var rid=si+'-'+sIdx;
+      
+      var dotCls='sd-'+s.status;
+      var rR=stageValToSel(s.room);
+      var rS=stageValToSel(s.stream);
+      var rB=stageValToSel(s.broadcast);
+      var notePh=(s.notes||s.delivery||'').replace(/"/g,'&quot;');
+      function mkSel(selId,val,rid2){
+        var opts='';
+        var choices=[['pending','Pending'],['ok','\u2713 Confirmed'],['needed','Needed'],['submitted','Submitted \u2014 pending clearance'],['na','N/A']];
+        for(var ci=0;ci<choices.length;ci++){
+          opts+='<option value="'+choices[ci][0]+'"'+(val===choices[ci][0]?' selected':'')+'>'+choices[ci][1]+'</option>';
+        }
+        return '<select class="lic-select '+licSelCls(val)+'" id="'+selId+'" onchange="updateRowStatus('+JSON.stringify(rid2)+')">'+opts+'</select>';
+      }
+      rowsHtml+='<tr>'
+        +'<td style="padding:4px 6px;min-width:180px">'
+        +'<span class="status-dot '+dotCls+'" id="dot-'+rid+'" style="vertical-align:middle;margin-right:5px"></span>'
+        +'<input class="notes-input" id="name-'+rid+'" type="text" placeholder="Speaker / Performer name" style="width:calc(100% - 22px);display:inline-block" value="">'
+        +'<input class="notes-input" id="role-'+rid+'" type="text" placeholder="Role / session" style="margin-top:3px;font-size:9px;color:var(--text3)" value="">'
+        +'</td>'
+        +'<td style="padding:4px 6px"><input class="notes-input" id="song-'+rid+'" type="text" placeholder="Walkout / session music" value=""></td>'
+        +'<td style="padding:4px 6px">'+mkSel('sel-room-'+rid,rR,rid)+'</td>'
+        +'<td style="padding:4px 6px">'+mkSel('sel-str-'+rid,rS,rid)+'</td>'
+        +'<td style="padding:4px 6px">'+mkSel('sel-brd-'+rid,rB,rid)+'</td>'
+        +'<td style="padding:4px 6px"><input class="notes-input" id="notes-'+rid+'" type="text" placeholder="'+notePh+'"></td>'
+        +'</tr>';
+    }
+    html+='<div class="stage-group">'
+      +'<div class="stage-header" style="background:rgba(0,0,0,.3);border-color:'+col+'40">'
+      +'<span class="stage-icon">'+stage.icon+'</span><span class="stage-name" style="color:'+col+'">'+stage.name+'</span><span class="stage-meta">'+stage.meta+'</span>'
+      +'</div>'
+      +'<table class="matrix-table"><thead><tr>'
+      +'<th style="min-width:180px">Speaker / Performer</th>'
+      +'<th>Walkout / Session Music</th>'
+      +'<th style="width:100px">Room Play</th>'
+      +'<th style="width:100px">Livestream</th>'
+      +'<th style="width:100px">Broadcast</th>'
+      +'<th style="width:180px">Notes</th>'
+      +'</tr></thead><tbody>'+rowsHtml+'</tbody></table></div>';
+  }
+  mc.innerHTML=html;
+}
+
+
+function showTab(name,btn){
+  document.querySelectorAll('.tab-content').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('tab-'+name).classList.add('active');
+  if(btn)btn.classList.add('active');
+}
+
+// ── GLOBAL STATE ─────────────────────────────────────────────────────────────
+let briefSubmitted=false;
+const TOTAL=13;
+const ON_TIME={p1:6,p2:11,p3:12,p4:0};
+
+// ── APPROVAL GATES ───────────────────────────────────────────────────────────
+const AG=[
+  {id:'pre',phase:'pre',label:'Contracts & Music Brief',onTime:6,
+   approvers:'EP • Creative Director • Music Director • Legal',
+   phaseLabel:'Pre-Production gate — W6'},
+  {id:'prod',phase:'prod',label:'Music Delivery & Licensing',onTime:11,
+   approvers:'EP • A/V Company • Livestream Team • Legal',
+   phaseLabel:'Production gate — W11'},
+  {id:'install',phase:'install',label:'Tech Rehearsal Sign-off',onTime:12,
+   approvers:'EP • Show Director • A/V • Stage Mgmt',
+   phaseLabel:'Install & Rehearsal gate — W12'},
+  {id:'live',phase:'live',label:'Day-of Change Approval',onTime:0,
+   approvers:'EP • Music Director • A/V Company',
+   phaseLabel:'Live Week — Day-of'},
+];
+
+// ── TIMELINE MILESTONES ──────────────────────────────────────────────────────
+const MS=[
+  {label:'Music Brief kickoff',start:1,end:2,phase:'pre',cls:'b-pre'},
+  {label:'Speaker music requests',start:2,end:4,phase:'pre',cls:'b-pre'},
+  {label:'Artist / band contracting',start:1,end:4,phase:'pre',cls:'b-pre'},
+  {label:'Licensing — room play',start:2,end:5,phase:'pre',cls:'b-pre'},
+  {label:'Licensing — livestream',start:2,end:7,phase:'pre',cls:'b-pre'},
+  {label:'Licensing — broadcast',start:1,end:6,phase:'pre',cls:'b-pre'},
+  {label:'PRE-PROD APPROVAL',start:5,end:6,phase:'pre',cls:'b-appr',isApproval:true,gateId:'pre'},
+  {label:'Music production / custom tracks',start:6,end:9,phase:'prod',cls:'b-prod'},
+  {label:'Speaker cue sheet build',start:6,end:8,phase:'prod',cls:'b-prod'},
+  {label:'A/V cue sheet delivery',start:8,end:9,phase:'prod',cls:'b-prod'},
+  {label:'House band rehearsals',start:7,end:10,phase:'prod',cls:'b-prod'},
+  {label:'Breakout BGM delivery',start:7,end:9,phase:'prod',cls:'b-prod'},
+  {label:'VIP / After Party music',start:8,end:10,phase:'prod',cls:'b-prod'},
+  {label:'Stage management rundown',start:9,end:10,phase:'prod',cls:'b-prod'},
+  {label:'PRODUCTION APPROVAL',start:10,end:11,phase:'prod',cls:'b-appr',isApproval:true,gateId:'prod'},
+  {label:'Load-in / system check',start:12,end:12,phase:'install',cls:'b-install'},
+  {label:'A/V tech rehearsal',start:12,end:12,phase:'install',cls:'b-install'},
+  {label:'Band + speaker rehearsal',start:12,end:12,phase:'install',cls:'b-install'},
+  {label:'INSTALL APPROVAL',start:12,end:12,phase:'install',cls:'b-appr',isApproval:true,gateId:'install'},
+  {label:'Day 1 — Main Stage',start:13,end:13,phase:'live',cls:'b-live'},
+  {label:'Day 2 — Full program',start:13,end:13,phase:'live',cls:'b-live'},
+  {label:'Day 3 — Evening event',start:13,end:13,phase:'live',cls:'b-live'},
+  {label:'Day 4 — Closing',start:13,end:13,phase:'live',cls:'b-live'},
+  {label:'LIVE WEEK',start:13,end:13,phase:'live',cls:'b-appr',isApproval:true,gateId:'live'},
+];
+
+// ── DOWNSTREAM TEAMS ─────────────────────────────────────────────────────────
+const DS=[
+  {team:'A/V Production Company',need:'Full cue sheet + all audio files',p1:1.5,p2:1.8,p3:1.2,p4:0.8},
+  {team:'Livestream Team',need:'Livestream-cleared music package',p1:1.2,p2:1.6,p3:0.8,p4:0.6},
+  {team:'Broadcast / Recording',need:'Broadcast-licensed master files',p1:1.0,p2:1.4,p3:0.7,p4:0.5},
+  {team:'House Band',need:'Charts, set list, speaker walk-on keys',p1:1.3,p2:1.1,p3:1.0,p4:1.5},
+  {team:'Green Room / Talent Relations',need:'Speaker music preferences + BGM',p1:1.4,p2:0.8,p3:0.6,p4:1.2},
+  {team:'Sponsor Activation',need:'Licensed music per activation',p1:0.8,p2:1.0,p3:0.5,p4:0.4},
+  {team:'Venue Sound / Audio Eng.',need:'Stems + playback files + tech rider',p1:0.6,p2:1.3,p3:1.4,p4:1.0},
+  {team:'Stage Management',need:'Full cue rundown with timings',p1:0.9,p2:1.2,p3:1.1,p4:1.3},
+  {team:'DJ / Music Director',need:'Rundown, style guide, set times',p1:1.1,p2:0.9,p3:0.8,p4:1.6},
+  {team:'Licensing / Legal',need:'Cue sheet + rights matrix all use types',p1:1.3,p2:1.0,p3:0.4,p4:0.3},
+];
+
+// ── PANELS DATA ──────────────────────────────────────────────────────────────
+const CHANGES=[
+  {who:'Keynote Speaker',txt:'Walkout song changed — needs re-licensing',time:'W10'},
+  {who:'EP',txt:'Added VIP dinner set — DJ needed',time:'W8'},
+  {who:'Sponsor Team',txt:'Brand activation music — rights TBD',time:'W7'},
+  {who:'Show Director',txt:'Opening ceremony — new custom intro',time:'W5'},
+];
+const CONTRACTS=[
+  {name:'Music Director / Supervisor',status:'Contracted',ok:true},
+  {name:'House Band (5-piece)',status:'Pending — budget approval',ok:false},
+  {name:'Event DJ — Main Stage',status:'Contracted',ok:true},
+  {name:'After Party DJ',status:'Pending — venue confirmation',ok:false},
+  {name:'Custom track production',status:'Scoping',ok:false},
+];
+const BRIEF_ITEMS=[
+  {label:'Event overview submitted',done:false},
+  {label:'Music tone / direction set',done:false},
+  {label:'Keynote walkout confirmed',done:false},
+  {label:'Stage / room scope confirmed',done:false},
+  {label:'Licensing scope confirmed',done:false},
+];
+
+// ── SPEAKER MATRIX DATA ──────────────────────────────────────────────────────
+const STAGES=[
+  {name:'Main Stage',icon:'🎭',meta:'Days 1–4 · ~15,000 capacity · Livestream + Broadcast',
+   speakers:[
+    {name:'',role:'',song:'',room:'pending',stream:'pending',broadcast:'pending',status:'pend',notes:''},
+    {name:'',role:'',song:'',room:'pending',stream:'pending',broadcast:'pending',status:'pend',notes:''},
+    {name:'',role:'',song:'',room:'pending',stream:'pending',broadcast:'pending',status:'pend',notes:''},
+    {name:'',role:'',song:'',room:'pending',stream:'pending',broadcast:'pending',status:'pend',notes:''},
+    {name:'',role:'',song:'',room:'pending',stream:'pending',broadcast:'pending',status:'pend',notes:''},
+  ]},
+  {name:'Mainstage Evening',icon:'✨',meta:'Days 1, 2, 3 evenings · ~8,000 capacity · Partial livestream',
+   speakers:[
+    {name:'',role:'',song:'',room:'pending',stream:'pending',broadcast:'pending',status:'pend',notes:''},
+    {name:'',role:'',song:'',room:'pending',stream:'pending',broadcast:'pending',status:'pend',notes:''},
+    {name:'',role:'',song:'',room:'pending',stream:'pending',broadcast:'pending',status:'pend',notes:''},
+  ]},
+  {name:'Breakout Tracks (3 Rooms)',icon:'📚',meta:'Concurrent sessions · ~500–1,500 per room · No livestream',
+   speakers:[
+    {name:'',role:'',song:'',room:'pending',stream:'na',broadcast:'na',status:'pend',notes:''},
+    {name:'',role:'',song:'',room:'pending',stream:'na',broadcast:'na',status:'pend',notes:''},
+    {name:'',role:'',song:'',room:'pending',stream:'na',broadcast:'na',status:'pend',notes:''},
+    {name:'',role:'',song:'',room:'pending',stream:'na',broadcast:'na',status:'pend',notes:''},
+  ]},
+  {name:'VIP Experience',icon:'💎',meta:'Day 2 evening · ~200 guests · No broadcast',
+   speakers:[
+    {name:'',role:'',song:'',room:'pending',stream:'na',broadcast:'na',status:'pend',notes:''},
+    {name:'',role:'',song:'',room:'pending',stream:'na',broadcast:'na',status:'pend',notes:''},
+  ]},
+  {name:'After Party',icon:'🎉',meta:'Days 1, 3 · ~3,000 guests · No broadcast',
+   speakers:[
+    {name:'',role:'',song:'',room:'pending',stream:'na',broadcast:'na',status:'pend',notes:''},
+    {name:'',role:'',song:'',room:'pending',stream:'na',broadcast:'na',status:'pend',notes:''},
+  ]},
+  {name:'Broadcast Studio',icon:'📡',meta:'All 4 days · Full broadcast + VOD distribution',
+   speakers:[
+    {name:'',role:'',song:'',room:'pending',stream:'pending',broadcast:'pending',status:'pend',notes:''},
+    {name:'',role:'',song:'',room:'pending',stream:'pending',broadcast:'pending',status:'pend',notes:''},
+  ]},
+];
+// ── HELPERS ──────────────────────────────────────────────────────────────────
+function pct2(w){return Math.round(((w-1)/(TOTAL-1))*1000)/10}
+function phClr(p){
+  return p==='pre'?'var(--blue)':p==='prod'?'var(--accent)':p==='install'?'var(--purple)':'var(--green)'
+}
+function pillHtml(delay,isDay){
+  const u=isDay?'d':'w';
+  if(delay<=0)return'<span class="pill p-ok">on time</span>';
+  if(delay<=1)return'<span class="pill p-warn">+'+delay+u+' late</span>';
+  return'<span class="pill p-crit">+'+delay+u+' critical</span>';
+}
+
+// ── BUILD PHASE BANDS ─────────────────────────────────────────────────────────
+function buildBands(){
+  const ph=[
+    {label:'Pre-Prod W1–W6',s:1,e:6,cls:'band-pre'},
+    {label:'Production W7–W11',s:7,e:11,cls:'band-prod'},
+    {label:'Install W12',s:12,e:12,cls:'band-install'},
+    {label:'Live W13',s:13,e:13,cls:'band-live'},
+  ];
+  document.getElementById('phase-bands').innerHTML=ph.map(p=>{
+    const l=pct2(p.s),w=pct2(p.e+0.8)-l;
+    return`<div class="phase-band ${p.cls}" style="left:${l}%;width:${w}%">${p.label}</div>`;
+  }).join('');
+}
+function buildTicks(){
+  let h='';
+  for(let w=1;w<=TOTAL;w++)h+=`<span class="wtick" style="left:${pct2(w)}%">W${w}</span>`;
+  document.getElementById('week-ticks').innerHTML=h;
+}
+
+// ── MASTER OVERRIDE ──────────────────────────────────────────────────────────
+function updateMaster(){
+  const m=parseInt(document.getElementById('sl-master').value);
+  document.getElementById('sv-master').innerHTML=m===0?`0w <span class="pill p-pend">no delay</span>`:`+${m}w ${pillHtml(m,false)}`;
+  if(m>0){
+    document.getElementById('sl-p1').value=Math.min(6+m,11);
+    document.getElementById('sl-p2').value=Math.min(11+m,12);
+    document.getElementById('sl-p3').value=Math.min(12+m,13);
+  } else {
+    document.getElementById('sl-p1').value=6;
+    document.getElementById('sl-p2').value=11;
+    document.getElementById('sl-p3').value=12;
+  }
+  updateAll();
+}
+
+// ── MAIN UPDATE ───────────────────────────────────────────────────────────────
+function updateAll(){
+  const p1=parseInt(document.getElementById('sl-p1').value);
+  const p2=parseInt(document.getElementById('sl-p2').value);
+  const p3=parseInt(document.getElementById('sl-p3').value);
+  const p4=parseInt(document.getElementById('sl-p4').value);
+  const d1=Math.max(0,p1-ON_TIME.p1);
+  const d2=Math.max(0,p2-ON_TIME.p2);
+  const d3=Math.max(0,p3-ON_TIME.p3);
+  const d4=p4;
+
+  // Slider labels
+  document.getElementById('sv-p1').innerHTML=`W${p1} ${pillHtml(d1,false)}`;
+  document.getElementById('sv-p2').innerHTML=`W${p2} ${pillHtml(d2,false)}`;
+  document.getElementById('sv-p3').innerHTML=`W${p3} ${pillHtml(d3,false)}`;
+  document.getElementById('sv-p4').innerHTML=`Day ${p4+1} ${pillHtml(d4,true)}`;
+
+  // Brief-driven metrics
+  if(!briefSubmitted){
+    document.getElementById('m-brief').textContent='Missing';
+    document.getElementById('m-brief').className='mval crit';
+    document.getElementById('m-risk').textContent='10';
+    document.getElementById('m-risk').className='mval crit';
+    document.getElementById('m-risk-sub').textContent='No brief submitted';
+    document.getElementById('m-rework').textContent='—';
+    document.getElementById('m-rework').className='mval crit';
+  }
+
+  // Delay metric
+  const anyDelay=d1>0||d2>0||d3>0||d4>0;
+  const delayStr=anyDelay?[d1>0?`P1:+${d1}w`:'',d2>0?`P2:+${d2}w`:'',d3>0?`P3:+${d3}w`:'',d4>0?`P4:+${d4}d`:''].filter(Boolean).join(' '):'None';
+  document.getElementById('m-delay').textContent=delayStr;
+  document.getElementById('m-delay').className='mval'+(anyDelay?' warn':' ok');
+
+  // Open approvals
+  document.getElementById('m-open').textContent=(d1>0?1:0)+(d2>0?1:0)+(d3>0?1:0)+(d4>0?1:0);
+
+  // Overlap alert
+  const oa=document.getElementById('overlap-alert'),ob=document.getElementById('overlap-badge')||{style:{}};
+  const overlaps=[];
+  if(d1>0)overlaps.push(`Pre-production gate +${d1}w late (W${p1} vs W6 target)`);
+  if(d2>0)overlaps.push(`Production gate +${d2}w late (W${p2} vs W11 target)`);
+  if(d3>0)overlaps.push(`Install gate +${d3}w late (W${p3} vs W12 target)`);
+  if(d4>0)overlaps.push(`Live week day-of changes +${d4} days`);
+  if(overlaps.length){
+    oa.innerHTML=`<strong>Phase overlap detected:</strong> ${overlaps.join(' — ')}. Downstream teams are accumulating rework costs.`;
+    oa.classList.add('show');
+  } else {oa.classList.remove('show');}
+
+  // Gate cards
+  const gs={
+    pre:d1===0?'approved':d1<=1?'late':'critical',
+    prod:d2===0?(p2<ON_TIME.p2?'pending':'approved'):d2<=1?'late':'critical',
+    install:d3===0?(p3<ON_TIME.p3?'pending':'approved'):d3<=1?'late':'critical',
+    live:d4===0?'approved':d4<=1?'late':'critical',
+  };
+  document.getElementById('appr-gates').innerHTML=AG.map(g=>{
+    const st=gs[g.id];
+    const sc=st==='approved'?'gs-ok':st==='pending'?'gs-pend':st==='late'?'gs-warn':'gs-crit';
+    const stx=st==='approved'?'✓ Approved':st==='pending'?'Upcoming':st==='late'?'⚠ Late — action needed':'✖ Critical — blocking';
+    return`<div class="gate"><div class="gate-phase gp-${g.id}">${g.phaseLabel}</div><div class="gate-name">${g.label}</div><div class="gate-approvers">${g.approvers}</div><div class="gate-status ${sc}">${stx}</div></div>`;
+  }).join('');
+
+  // Timeline
+  let sp='',tlH='';
+  MS.forEach(m=>{
+    const secMap={pre:'Pre-Production',prod:'Production',install:'Install & Rehearsals',live:'Live Week'};
+    const sec=secMap[m.phase];
+    if(sec!==sp){tlH+=`<div class="tl-section"><div class="tl-sec-l">${sec}</div><div></div></div>`;sp=sec;}
+    let delay=m.phase==='pre'?d1:m.phase==='prod'?d2:m.phase==='install'?d3:0;
+    const af=!m.isApproval&&delay>0;
+    const s=af?Math.min(m.start+delay,TOTAL):m.start;
+    const e=af?Math.min(m.end+delay,TOTAL):m.end;
+    const l=pct2(s),w=Math.max(pct2(e+0.8)-pct2(s),1);
+    let cl=m.isApproval?'b-appr':(af?delay>2?'b-crit':'b-warn':m.cls);
+    // Brief not submitted = missing bars
+    if(!briefSubmitted&&!m.isApproval&&m.phase!=='live'){cl='b-missing';}
+    const lb=af&&delay>0?`+${delay}w`:((!briefSubmitted&&!m.isApproval&&m.phase!=='live')?'?':'');
+    let markers='';
+    if(m.isApproval){
+      const gw=m.gateId==='pre'?p1:m.gateId==='prod'?p2:m.gateId==='install'?p3:13;
+      const gc=m.gateId==='pre'?'#6AABF0':m.gateId==='prod'?'var(--accent)':m.gateId==='install'?'var(--purple)':'var(--green)';
+      markers=`<div class="appr-line" style="left:${pct2(gw)}%;background:${gc}"></div><div class="appr-tag" style="left:${pct2(gw)}%;color:${gc}">W${gw}</div>`;
+    }
+    tlH+=`<div class="tl-row"><div class="tl-rl"><span class="phase-dot" style="background:${phClr(m.phase)}"></span>${m.label}</div><div class="tl-rb"><div class="bar ${cl}" style="left:${l}%;width:${w}%">${lb}</div>${markers}</div></div>`;
+  });
+  document.getElementById('tl-rows').innerHTML=tlH;
+
+  // Cascade
+  let ar=0,tr=0,cH='';
+  DS.forEach(d=>{
+    const days1=briefSubmitted&&d1>0?Math.round(d1*d.p1*5):0;
+    const days2=briefSubmitted&&d2>0?Math.round(d2*d.p2*5):0;
+    const days3=briefSubmitted&&d3>0?Math.round(d3*d.p3*5):0;
+    const days4=briefSubmitted&&d4>0?Math.round(d4*d.p4*2):0;
+    const worst=Math.max(days1,days2,days3,days4);
+    let wCls,wPill,wTxt;
+    if(!briefSubmitted){wCls='ci-miss';wPill='p-missing';wTxt='No brief';ar++;}
+    else if(worst===0){wCls='ci-ok';wPill='p-ok';wTxt='On schedule';}
+    else if(worst<=5){wCls='ci-warn';wPill='p-warn';wTxt='At risk';ar++;tr+=worst;}
+    else{wCls='ci-crit';wPill='p-crit';wTxt='Critical';ar++;tr+=worst;}
+    function dc(days){
+      if(!briefSubmitted)return'<div style="text-align:center;font-size:11px;color:var(--red)">?</div>';
+      if(days===0)return'<div style="text-align:center;font-size:11px;color:var(--text3)">—</div>';
+      return`<div class="${days<=5?'ci-warn':'ci-crit'}" style="text-align:center">+${days}d</div>`;
+    }
+    cH+=`<div class="cascade-row" style="grid-template-columns:1.3fr 1.5fr 0.6fr 0.6fr 0.6fr 0.6fr 0.9fr"><div class="ct">${d.team}</div><div class="cn">${d.need}</div>${dc(days1)}${dc(days2)}${dc(days3)}${dc(days4)}<div style="text-align:right"><span class="pill ${wPill}">${wTxt}</span></div></div>`;
+  });
+  document.getElementById('cascade-rows').innerHTML=cH;
+
+  if(briefSubmitted){
+    document.getElementById('m-risk').textContent=ar;
+    document.getElementById('m-risk').className='mval'+(ar===0?' ok':ar<5?' warn':' crit');
+    document.getElementById('m-risk-sub').textContent=ar===0?'All teams clear':'Teams affected';
+    document.getElementById('m-rework').textContent=tr;
+    document.getElementById('m-rework').className='mval'+(tr===0?' ok':tr<20?' warn':' crit');
+  }
+
+  // Side panels
+  const briefPanel=BRIEF_ITEMS.map((b,i)=>{
+    const done=briefSubmitted||i===0;
+    return`<div class="prow"><div><div class="prow-main">${b.label}</div></div><span class="pill ${done?'p-ok':'p-missing'}">${done?'✓ Done':'Missing'}</span></div>`;
+  }).join('');
+  document.getElementById('brief-panel').innerHTML=briefPanel;
+  const nd=d1>0||d2>0?[{who:'EP',txt:'New day-of change — walkout cue revised',time:'Live'},...CHANGES]:CHANGES;
+  document.getElementById('change-panel').innerHTML=nd.slice(0,4).map(n=>`<div class="prow"><div><div class="prow-main">${n.who}</div><div class="prow-sub">${n.txt}</div></div><div class="prow-right">${n.time}</div></div>`).join('');
+  document.getElementById('contract-panel').innerHTML=CONTRACTS.map(c=>`<div class="prow"><div class="prow-main">${c.name}</div><span class="pill ${c.ok?'p-ok':'p-warn'}">${c.status}</span></div>`).join('');
+}
+
+// ── SPEAKER MATRIX ────────────────────────────────────────────────────────────
+
+// ── BUDGET ────────────────────────────────────────────────────────────────────
+const CATS=[
+  {group:true,label:'MUSIC DIRECTION & SUPERVISION'},
+  {label:'Music Director / Supervisor Fee',budget:0,a1:0,a2:0,a3:0,isMD:true},
+  {label:'Music Production Coordination',budget:0,a1:0,a2:0,a3:0,isLabor:true},
+  {group:true,label:'LIVE PERFORMANCE'},
+  {label:'House Band Fees',budget:0,a1:0,a2:0,a3:0,isLabor:true,briefKey:'band'},
+  {label:'Event DJ(s) — Main Stage + After Party',budget:0,a1:0,a2:0,a3:0,isLabor:true,briefKey:'dj'},
+  {label:'Featured / Headline Act',budget:0,a1:0,a2:0,a3:0,isLabor:true},
+  {label:'Rehearsal Studio Rental',budget:0,a1:0,a2:0,a3:0},
+  {group:true,label:'MUSIC PRODUCTION'},
+  {label:'Custom Track Production',budget:0,a1:0,a2:0,a3:0},
+  {label:'Music Prep / Editing / Cue Build',budget:0,a1:0,a2:0,a3:0},
+  {label:'On-Site Audio Engineering',budget:0,a1:0,a2:0,a3:0,isLabor:true},
+  {group:true,label:'LICENSING & RIGHTS'},
+  {label:'Background Music Licensing — Room',budget:0,a1:0,a2:0,a3:0,briefKey:'room'},
+  {label:'Livestream Music Licensing',budget:0,a1:0,a2:0,a3:0,briefKey:'stream'},
+  {label:'Broadcast / VOD Master-Use Licenses',budget:0,a1:0,a2:0,a3:0,briefKey:'broadcast'},
+  {label:'Sync Licensing / Cue Sheet Filing',budget:0,a1:0,a2:0,a3:0},
+  {group:true,label:'EQUIPMENT & LOGISTICS'},
+  {label:'Backline / Band Equipment Rental',budget:0,a1:0,a2:0,a3:0,briefKey:'band'},
+  {label:'Playback / Broadcast Music Stems',budget:0,a1:0,a2:0,a3:0},
+  {label:'Contingency (music changes day-of)',budget:0,a1:0,a2:0,a3:0},
+];
+function fmt(n){return n?'$'+n.toLocaleString():'';}
+function pct3(a,b){return!b?0:Math.min(100,Math.round(a/b*100));}
+function pillCls(p){return p>=90?'p-crit':p>=60?'p-warn':'p-ok';}
+function buildBudget(){
+  const tbody=document.getElementById('budget-tbody');
+  tbody.innerHTML='';
+  CATS.forEach((c,i)=>{
+    if(c.group){
+      const tr=document.createElement('tr');
+      tr.className='cat-group';
+      tr.innerHTML='<td colspan="8">'+c.label+'</td>';
+      tbody.appendChild(tr);return;
+    }
+    const tr=document.createElement('tr');
+    tr.dataset.briefKey=c.briefKey||'';
+    tr.innerHTML=
+      '<td id="label-'+i+'">'+c.label+'</td>'+
+      '<td class="num"><input class="budget-input" id="bgt-'+i+'" value="" oninput="recalc()" placeholder="0"></td>'+
+      '<td class="num"><input class="budget-input" id="a1-'+i+'" value="" oninput="recalc()" placeholder="0"></td>'+
+      '<td class="num"><input class="budget-input" id="a2-'+i+'" value="" oninput="recalc()" placeholder="0"></td>'+
+      '<td class="num"><input class="budget-input" id="a3-'+i+'" value="" oninput="recalc()" placeholder="0"></td>'+
+      '<td class="num" id="tot-'+i+'">—</td>'+
+      '<td class="num" id="rem-'+i+'">—</td>'+
+      '<td class="num" id="pct-'+i+'">—</td>';
+    tbody.appendChild(tr);
+  });
+  const tr=document.createElement('tr');
+  tr.className='total-row';
+  tr.innerHTML='<td>TOTAL</td><td class="num" id="tot-bgt">—</td><td class="num" id="tot-a1">—</td><td class="num" id="tot-a2">—</td><td class="num" id="tot-a3">—</td><td class="num" id="tot-spent">—</td><td class="num" id="tot-rem">—</td><td class="num" id="tot-pct">—</td>';
+  tbody.appendChild(tr);
+  recalc();
+}
+function recalc(){
+  const envelope=parseFloat((document.getElementById('budget-envelope')?.value||'').replace(/,/g,''))||0;
+  let lineTotal=0,tA1=0,tA2=0,tA3=0,mdB=0,mdA=0,lbB=0,lbA=0;
+  CATS.forEach((c,i)=>{
+    if(c.group)return;
+    const bgt=parseFloat(document.getElementById('bgt-'+i)?.value)||0;
+    const a1=parseFloat(document.getElementById('a1-'+i)?.value)||0;
+    const a2=parseFloat(document.getElementById('a2-'+i)?.value)||0;
+    const a3=parseFloat(document.getElementById('a3-'+i)?.value)||0;
+    const tot=a1+a2+a3,rem=bgt-tot,p=bgt>0?Math.min(100,Math.round(tot/bgt*100)):0;
+    if(bgt>0){lineTotal+=bgt;tA1+=a1;tA2+=a2;tA3+=a3;}
+    if(c.isMD){mdB+=bgt;mdA+=tot;}
+    else if(c.isLabor&&bgt>0){lbB+=bgt;lbA+=tot;}
+    const totEl=document.getElementById('tot-'+i);
+    const remEl=document.getElementById('rem-'+i);
+    const pctEl=document.getElementById('pct-'+i);
+    if(totEl)totEl.textContent=tot>0?'$'+tot.toLocaleString():'—';
+    if(remEl){remEl.textContent=bgt>0?'$'+rem.toLocaleString():'—';remEl.style.color=rem<0?'var(--red)':'var(--text2)';}
+    if(pctEl){if(bgt>0){const cls=p>=90?'pill p-crit':p>=60?'pill p-warn':'pill p-ok';pctEl.innerHTML='<span class="'+cls+'">'+p+'%</span>';}else pctEl.textContent='—';}
+  });
+  const totSpent=tA1+tA2+tA3;
+  const eff=envelope>0?envelope:lineTotal;
+  const se=(id,v)=>{const el=document.getElementById(id);if(el)el.textContent=v;};
+  se('tot-bgt',lineTotal>0?'$'+lineTotal.toLocaleString():'—');
+  se('tot-a1',tA1>0?'$'+tA1.toLocaleString():'—');
+  se('tot-a2',tA2>0?'$'+tA2.toLocaleString():'—');
+  se('tot-a3',tA3>0?'$'+tA3.toLocaleString():'—');
+  se('tot-spent',totSpent>0?'$'+totSpent.toLocaleString():'—');
+  se('tot-rem',eff>0?'$'+(eff-totSpent).toLocaleString():'—');
+  const tpEl=document.getElementById('tot-pct');
+  const totP=eff>0?Math.min(100,Math.round(totSpent/eff*100)):0;
+  if(tpEl){if(eff>0){const cls=totP>=90?'pill p-crit':totP>=60?'pill p-warn':'pill p-ok';tpEl.innerHTML='<span class="'+cls+'">'+totP+'% spent</span>';}else tpEl.textContent='—';}
+  const envBar=document.getElementById('bm-total-bar');
+  const envPct=document.getElementById('bm-total-pct');
+  if(envBar){
+    const p=envelope>0?Math.min(100,Math.round(lineTotal/envelope*100)):0;
+    envBar.style.width=p+'%';
+    envBar.className='progress-fill '+(p>=100?'pf-crit':p>=80?'pf-warn':'pf-ok');
+  }
+  if(envPct){
+    if(envelope>0){
+      const rem=envelope-lineTotal;
+      const clr=rem<0?'var(--red)':rem===0?'var(--accent)':'var(--text3)';
+      envPct.innerHTML='<span style="color:'+clr+'">$'+lineTotal.toLocaleString()+' allocated of $'+envelope.toLocaleString()+' — '+(rem>=0?'$'+rem.toLocaleString()+' remaining':'$'+Math.abs(rem).toLocaleString()+' OVER budget')+'</span>';
+    } else if(lineTotal>0){
+      envPct.textContent='$'+lineTotal.toLocaleString()+' allocated across line items';
+    } else {
+      envPct.textContent='Enter your total budget above';
+    }
+  }
+  const setCard=(prefix,actual,budget)=>{
+    const p=budget>0?Math.min(100,Math.round(actual/budget*100)):0;
+    const aEl=document.getElementById('bm-'+prefix+'-actual');
+    const bEl=document.getElementById('bm-'+prefix+'-budget');
+    const barEl=document.getElementById('bm-'+prefix+'-bar');
+    const pEl=document.getElementById('bm-'+prefix+'-pct');
+    if(aEl)aEl.textContent='$'+actual.toLocaleString();
+    if(bEl)bEl.textContent=budget>0?'of $'+budget.toLocaleString():'of $0';
+    if(barEl){barEl.style.width=p+'%';barEl.className='progress-fill '+(p>=90?'pf-crit':p>=60?'pf-warn':'pf-ok');}
+    if(pEl)pEl.textContent=budget>0?p+'% — $'+(budget-actual).toLocaleString()+' remaining':'Enter budget amounts above';
+  };
+  setCard('md',mdA,mdB);
+  setCard('labor',lbA,lbB);
+}
+
+// ── BRIEF LOGIC ────────────────────────────────────────────────────────────────
+function updateBriefProgress(){
+  const fields=['bf-name','bf-dates','bf-venue','bf-tone','bf-keynote','bf-stream'];
+  const checkboxes=['bf-mainstage','bf-evening','bf-breakout','bf-vip','bf-afterparty','bf-broadcast-studio'];
+  let filled=0;
+  fields.forEach(id=>{const el=document.getElementById(id);if(el&&el.value.trim())filled++;});
+  const anyChecked=checkboxes.some(id=>document.getElementById(id)?.checked);
+  if(anyChecked)filled++;
+  const total=fields.length+1;
+  const pct=Math.round(filled/total*100);
+  document.getElementById('brief-progress-fill').style.width=pct+'%';
+}
+function submitBrief(){
+  const req=['bf-name','bf-dates','bf-venue','bf-tone','bf-keynote','bf-stream'];
+  const missing=req.filter(id=>!document.getElementById(id)?.value.trim());
+  const anyStage=['bf-mainstage','bf-evening','bf-breakout','bf-vip','bf-afterparty','bf-broadcast-studio'].some(id=>document.getElementById(id)?.checked);
+  if(missing.length||!anyStage){
+    document.getElementById('brief-submit-status').innerHTML='<span style="color:var(--red)">Please complete all required fields and select at least one stage.</span>';
+    return;
+  }
+  briefSubmitted=true;
+
+  // Read brief values
+  const bName=document.getElementById('bf-name')?.value.trim()||'';
+  const bDates=document.getElementById('bf-dates')?.value.trim()||'';
+  const bVenue=document.getElementById('bf-venue')?.value.trim()||'';
+  const bTone=document.getElementById('bf-tone')?.value.trim()||'';
+  const bKeynote=document.getElementById('bf-keynote')?.value.trim()||'';
+  const bStream=document.getElementById('bf-stream')?.value||'';
+  const bBroadcast=document.getElementById('bf-broadcast')?.value||'';
+  const bBand=document.getElementById('bf-band')?.value||'';
+  const hasStream=bStream.toLowerCase().includes('yes');
+  const hasBroadcast=bBroadcast.toLowerCase().includes('yes');
+  const hasBand=bBand.toLowerCase().includes('yes')||bBand.toLowerCase().includes('house band');
+  const hasAfterParty=document.getElementById('bf-afterparty')?.checked;
+
+  // Update STAGES keynote and re-render matrix
+  buildMatrix();
+  // Populate keynote inputs from brief
+  if(bKeynote){
+    var kSong=document.getElementById('song-0-0');
+    if(kSong&&!kSong.value)kSong.value=bKeynote;
+    var kName=document.getElementById('name-0-0');
+    if(kName&&!kName.value)kName.placeholder='Keynote Speaker A';
+    var kRole=document.getElementById('role-0-0');
+    if(kRole&&!kRole.value)kRole.placeholder='Opening Keynote';
+  }
+
+  // Show matrix event header
+  const meh=document.getElementById('matrix-event-header');
+  if(meh&&bName){
+    meh.style.display='block';
+    document.getElementById('matrix-event-name').textContent=bName;
+    document.getElementById('matrix-event-dates').textContent=bDates;
+    document.getElementById('matrix-event-venue').textContent=bVenue;
+    document.getElementById('matrix-event-tone').textContent=bTone;
+  }
+
+  // Show budget event header
+  const beh=document.getElementById('budget-event-header');
+  if(beh&&bName){
+    beh.style.display='block';
+    document.getElementById('budget-event-name').textContent=bName;
+    document.getElementById('budget-event-dates').textContent=bDates;
+    document.getElementById('budget-event-venue').textContent=bVenue;
+  }
+
+  // Update budget section label
+  const bsl=document.querySelector('[style*="margin-bottom:8px"].section-lbl');
+  if(bsl&&bName)bsl.innerHTML='Category breakdown for <strong>'+bName+'</strong> — enter your budget and actuals';
+
+  // Flag budget line items based on brief
+  CATS.forEach((c,i)=>{
+    if(c.group)return;
+    const labelEl=document.getElementById('label-'+i);
+    const bgtInput=document.getElementById('bgt-'+i);
+    const row=bgtInput?.closest('tr');
+    if(!labelEl||!row)return;
+    if(c.briefKey==='stream'&&!hasStream){
+      row.style.opacity='0.4';
+      labelEl.innerHTML=c.label+' <span class="pill sel-pend" style="font-size:10px;margin-left:4px">N/A</span>';
+      bgtInput.disabled=true;
+    }
+    if(c.briefKey==='broadcast'&&!hasBroadcast){
+      row.style.opacity='0.4';
+      labelEl.innerHTML=c.label+' <span class="pill sel-pend" style="font-size:10px;margin-left:4px">N/A</span>';
+      bgtInput.disabled=true;
+    }
+    if(c.briefKey==='band'&&!hasBand){
+      row.style.opacity='0.5';
+      labelEl.innerHTML=c.label+' <span class="pill sel-pend" style="font-size:10px;margin-left:4px">Confirm</span>';
+    }
+    if(c.briefKey==='dj'&&!hasAfterParty){
+      row.style.opacity='0.5';
+      labelEl.innerHTML=c.label+' <span class="pill sel-pend" style="font-size:10px;margin-left:4px">After Party not selected</span>';
+    }
+  });
+
+  // Update all brief alerts
+  document.getElementById('intro-brief-alert').innerHTML='<strong style="color:var(--green)">✓ Music Brief submitted.</strong> The production cascade has been resolved. Teams now have the information they need to proceed.';
+  document.getElementById('intro-brief-alert').className='intro-alert';
+  document.getElementById('intro-brief-alert').style.background='rgba(76,175,125,.1)';
+  document.getElementById('intro-brief-alert').style.borderLeftColor='var(--green)';
+  document.getElementById('intro-brief-alert').style.color='var(--green)';
+  ['risk-brief-banner','matrix-brief-banner'].forEach(id=>{
+    const el=document.getElementById(id);
+    if(el){el.classList.add('resolved');el.querySelector('.brief-alert-title').textContent='✓ Music Brief Submitted — Production Cascade Resolved';el.querySelector('.brief-alert-text').textContent='The Music Brief has been received. Downstream teams now have the information they need to begin their work. Monitor the Risk Dashboard sliders to simulate the impact of late approvals from this point forward.';}
+  });
+  document.getElementById('m-brief').textContent='✓ Done';
+  document.getElementById('m-brief').className='mval ok';
+  document.getElementById('brief-status-bar').className='brief-status-bar bsb-complete';
+  document.getElementById('brief-status-bar').textContent='✓ Music Brief submitted successfully. The production cascade has been resolved.';
+  document.getElementById('brief-progress-fill').style.width='100%';
+  document.getElementById('brief-submit-status').innerHTML='<span style="color:var(--green)">✓ Brief submitted. Check the Risk Dashboard to see the cascade resolved.</span>';
+  updateAll();
+}
+
+// ── INIT ──────────────────────────────────────────────────────────────────────
+buildBands();buildTicks();updateAll();buildMatrix();buildBudget();
+
+</script>
+</body>
+</html>
